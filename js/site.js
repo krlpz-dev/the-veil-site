@@ -4,6 +4,7 @@ import { Smoke } from './smoke.js';
 import { WIDE, TALL } from './pluie.js';
 import { setGrid, grid, image, tones, noise, hash, level, Sheet, print, maskInk } from './press.js';
 import { Word } from './word.js';
+import { pointer } from './main.js';
 
 // Où partent les adresses : l'action du formulaire Brevo (https://….sibforms.com/serve/…), publique, jamais une clé.
 // L'aperçu privé sur claude.ai ne peut joindre aucun autre site : il reste une maquette, rien n'est envoyé ni gardé.
@@ -17,12 +18,12 @@ let W = 0, H = 0, tall = false, T = TEXTS.fr, stage, smoke, ready = false;
 
 // ---- ce qu'il y a derrière chaque écran
 const SIDE = [0.35, 0, 0, 0], NONE = [0, 0, 0, 0];
-const clip = (id) => ({ video: $('#v-' + id), y: 0.5, side: !tall, top: tall && 0.64, gain: 1.15, lamp: 0.5, foot: 0.92, shade: tall ? NONE : SIDE });
+const clip = (id) => ({ video: $('#v-' + id), y: 0.5, side: !tall, top: tall && 0.64, gain: 1.15, lamp: 0.5, shade: tall ? NONE : SIDE });
 const SCENES = {
   ouverture: () => ({ video: film, whole: tall || W / H > 1.7 ? 0.78 : 0.7, lamp: 0, steps: ended ? 28 : 6 }),
   jeu: () => clip('jeu'), combat: () => clip('combat'),
   forces: () => ({ gain: 0.95 }),
-  butin: (t) => ({ file: 'pluie.webp', items: tall ? TALL : WIDE, push: calm.matches ? 1 : 1 - (1 - clamp(t / 3.6)) ** 3.2, gain: 1.05, foot: 0.96, shade: [0, 0, 0, 0.8] }),
+  butin: (t) => ({ file: 'pluie.webp', items: tall ? TALL : WIDE, push: calm.matches ? 1 : 1 - (1 - clamp(t / 3.6)) ** 3.2, gain: 1.05, shade: [0, 0, 0, 0.8] }),
   inscription: () => ({ file: 'hero.webp', x: 0.5, y: 0.3, top: tall && 0.62, gain: 0.8, lamp: 1.5, shade: [0, 0, 0.95, 0] }),
 };
 const secs = all('section').map((e) => ({ e, id: e.id, in: e.firstElementChild, ink: 0 }));
@@ -82,9 +83,9 @@ function plates() {                                                             
 // ---- le film, une fois, puis le nom du jeu et le formulaire dessous
 let ended = false;
 function reel() { const k = W > H ? 'wide' : 'tall'; if (film.dataset.k === k) return; film.dataset.k = k; const t = film.currentTime; film.poster = `img/film-${k}.jpg`; film.src = `film-${k}.mp4`; film.addEventListener('loadedmetadata', () => { if (ended) film.currentTime = film.duration - 0.04; else if (t) film.currentTime = t; }, { once: true }); }
-function ends() { if (ended) return; ended = true; film.pause(); $('.after').hidden = false; plates(); secs[0].parts = null; secs[0].ink = 0; hears(); }
+function ends() { if (ended) return; ended = true; film.pause(); $('.after').hidden = false; $('.after').append($('#ouverture .down')); plates(); secs[0].parts = null; secs[0].ink = 0; hears(); }
 film.onended = ends;
-$('#again').onclick = () => { ended = false; $('.after').hidden = true; film.currentTime = 0; secs[0].parts = null; };
+$('#again').onclick = () => { ended = false; $('.after').hidden = true; $('.after').after($('#ouverture .down')); film.currentTime = 0; secs[0].parts = null; };
 // Le nom est au milieu de la dernière image, et descend 78 points sous ce milieu : le formulaire se pose juste dessous.
 function under() { const [w, h] = W > H ? [1280, 720] : [720, 1280], big = Math.max(W / w, H / h), all_ = Math.min(W / w, H / h), k = all_ / big >= SCENES.ouverture().whole ? big : all_; $('.after').style.top = H / 2 + 78 * k + (H < 520 ? 2 : 14) + 'px'; }
 const roll = (v) => { if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; v.load(); } };
@@ -177,7 +178,7 @@ function tick(now) {
 }
 function fits() {
   W = document.documentElement.clientWidth; H = $('.in').clientHeight || innerHeight; tall = W < H * 0.95 || W <= 760; setGrid(); const full = Math.max(H, innerHeight, screen.width < 900 ? screen.height : 0), dpr = Math.min(3, devicePixelRatio || 1);
-  if (stage.ok) stage.size(W, H < innerHeight ? innerHeight : H, dpr); if (smoke.ok) smoke.size(W, full, dpr); DOT = 2; fx.width = Math.ceil(W / DOT); fx.height = Math.ceil(H / DOT); fx.style.width = fx.width * DOT + 'px'; fx.style.height = fx.height * DOT + 'px'; tops = secs.map((s) => s.e.offsetTop); if (cur >= 0) scrollTo({ top: tops[aim], behavior: 'instant' }); reel(); under(); heads(); engrave(); plates();
+  if (stage.ok) stage.size(W, H < innerHeight ? innerHeight : H, dpr); if (smoke.ok) smoke.size(W, full, dpr); DOT = 2; fx.width = Math.ceil(W / DOT); fx.height = Math.ceil(H / DOT); fx.style.width = fx.width * DOT + 'px'; fx.style.height = fx.height * DOT + 'px'; tops = secs.map((s) => s.e.offsetTop); if (cur >= 0) scrollTo({ top: tops[aim], behavior: 'instant' }); reel(); under(); heads(); engrave(); plates(); for (const a of all('.down')) { $('.hand', a)?.remove(); a.append(pointer()); }
 }
 
 // ---- départ

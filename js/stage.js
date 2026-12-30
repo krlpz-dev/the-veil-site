@@ -3,7 +3,7 @@ const VERT = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
 const COMMON = `#version 300 es
 precision highp float;
-uniform vec2 res; uniform vec3 mouse; uniform float time,gain,hit; uniform vec2 at; uniform vec4 shade; uniform vec3 foot;       // foot : ombre sous le lien du bas, largeur et hauteur en points ; mouse : place et force ; shade : ombre à gauche, à droite, en bas, au milieu
+uniform vec2 res; uniform vec3 mouse; uniform float time,gain,hit; uniform vec2 at; uniform vec4 shade;       // mouse : place et force ; shade : ombre à gauche, à droite, en bas, au milieu
 out vec4 o;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -11,7 +11,7 @@ float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+7.1;a*
 float bayer(vec2 c){ivec2 q=ivec2(c)&3;int k=q.y*4+q.x;int b[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);return (float(b[k])+.5)/16.;}
 vec3 ink(float v,float b){vec3 I[5]=vec3[5](vec3(.027,.035,.035),vec3(.122,.200,.198),vec3(.361,.463,.424),vec3(.808,.784,.690),vec3(.965,.957,.910));float t=clamp(v,0.,1.)*4.;float i=min(floor(t),3.);if(t-i>b)i+=1.;return I[int(i)];}
 float pool(vec2 q){vec2 d=(q-mouse.xy)/min(res.x,res.y);return exp(-dot(d,d)*7.)*mouse.z;}
-float dims(vec2 u){float s=1.;if(foot.x>0.){vec2 d=vec2((u.x-.5)*res.x/foot.y,((1.-u.y)*res.y-foot.z*.8)/foot.z);s*=1.-foot.x*smoothstep(1.7,.5,length(d));}s*=1.-shade.x*(1.-smoothstep(.05,.62,u.x));s*=1.-shade.y*smoothstep(.38,.95,u.x);s*=1.-shade.z*smoothstep(.30,.80,u.y);s*=1.-shade.w*(1.-smoothstep(.12,.72,length((u-.5)*vec2(mix(.62,1.12,smoothstep(.8,1.2,res.x/res.y)),1.3))));return s;}
+float dims(vec2 u){float s=1.;s*=1.-shade.x*(1.-smoothstep(.05,.62,u.x));s*=1.-shade.y*smoothstep(.38,.95,u.x);s*=1.-shade.z*smoothstep(.30,.80,u.y);s*=1.-shade.w*(1.-smoothstep(.12,.72,length((u-.5)*vec2(mix(.62,1.12,smoothstep(.8,1.2,res.x/res.y)),1.3))));return s;}
 `;
 const PICT = COMMON + `
 uniform sampler2D A; uniform vec4 f; uniform int kind; uniform float lamp,steps;                                     // f : milieu du cadre et taille du cadre, en parts d'image ; kind : 0 film, 1 gravure, 2 brume
@@ -81,7 +81,7 @@ export class Stage {
     const kw = (s > i ? 1 : s / i) / z, kh = (s > i ? i / s : 1) / z, lim = (v, k) => Math.min(1 - k / 2, Math.max(k / 2, v)); return [lim(a.x + sway[0] * 0.012, kw), lim(a.y + sway[1] * 0.012, kh), kw, kh];
   }
   use({ p, u }, a, { time, mouse, hit, at }) {
-    const g = this.g, k = this.dot; g.useProgram(p); g.uniform2f(u.res, this.w, this.h); g.uniform3f(u.mouse, mouse.x / k, this.h - mouse.y / k, mouse.on); g.uniform1f(u.time, time); g.uniform1f(u.gain, a.gain ?? 1); g.uniform4fv(u.shade, a.shade || [0, 0, 0, 0]); g.uniform3f(u.foot, a.foot || 0, 118 / k, 40 / k); if (u.hit) { g.uniform1f(u.hit, hit); g.uniform2f(u.at, at[0] / k, this.h - at[1] / k); }
+    const g = this.g, k = this.dot; g.useProgram(p); g.uniform2f(u.res, this.w, this.h); g.uniform3f(u.mouse, mouse.x / k, this.h - mouse.y / k, mouse.on); g.uniform1f(u.time, time); g.uniform1f(u.gain, a.gain ?? 1); g.uniform4fv(u.shade, a.shade || [0, 0, 0, 0]); if (u.hit) { g.uniform1f(u.hit, hit); g.uniform2f(u.at, at[0] / k, this.h - at[1] / k); }
   }
   // band : [haut, bas] en pixels d'écran, la part de la toile à dessiner
   draw(a, now, band) {
