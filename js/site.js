@@ -124,7 +124,7 @@ function hand(dt, now) {
 }
 
 // ---- d'un écran à l'autre : un geste, un écran. La nappe de fumée passe une fois et laisse le suivant derrière elle
-const LASTS = 1.7; let cur = -1, aim = 0, pass = null, prev = 0, drawn = 0, tops = [], asked = 0;
+const LASTS = 3; let cur = -1, aim = 0, pass = null, prev = 0, drawn = 0, tops = [], asked = 0;
 const near = () => { const y = scrollY + H * 0.5; let i = tops.length - 1; while (i > 0 && y < tops[i]) i--; return i; };
 const typing = () => matchMedia('(pointer:coarse)').matches && document.activeElement?.type === 'email';          // le clavier du téléphone fait bouger la page : on ne change pas d'écran pour autant
 function go(i) { i = clamp(i, 0, secs.length - 1); if (i === aim) return; aim = i; asked = performance.now(); scrollTo({ top: tops[i], behavior: 'instant' }); }
