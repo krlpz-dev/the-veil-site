@@ -20,7 +20,7 @@ float veil(vec2 p){vec2 q=(p-vec2(0,gone*.9))*Z*vec2(3.1,1.9)+seed*1.7;q+=(vec2(
 float full(float y){float u=abs(y-(lead+tail)*.5);return 1.-smoothstep(${MASS.toFixed(2)},${(MASS + VEIL).toFixed(2)},u);}
 float inside(vec2 p){return smoothstep(.10,.45,full(p.y));}
 // Les volutes éparses : quelques filets qui naissent sous la page, chacun à son heure et par bouffées, avant la masse et encore après elle
-float wisps(vec2 p){float m=0.,N=floor(wide*5.)+2.,mid=(lead+tail)*.5;for(float k=0.;k<12.;k++){if(k>=N)break;float a=h(vec2(k+1.3,seed)),b=h(vec2(seed+2.1,k*1.7+.4)),x=(k+.5+(a-.5)*.9)/N*wide+(n(vec2(time*1.9+k*7.,seed))-.5)*.34;float w=.017+.030*b*b,e=length((p-vec2(x,-.07))*vec2(1.,.6))/w;m=max(m,exp(-e*e)*smoothstep(b*.40,b*.40+.12,time)*(1.-smoothstep(.7+a*1.2,1.+a*1.2,mid))*smoothstep(.12,.45,.35*step(mid,.2)+n(vec2(time*2.6+k*3.,a*9.))));}return m;}
+float wisps(vec2 p){float m=0.,N=floor(wide*5.)+2.,mid=(lead+tail)*.5;for(float k=0.;k<12.;k++){if(k>=N)break;float a=h(vec2(k+1.3,seed)),b=h(vec2(seed+2.1,k*1.7+.4)),x=(k+.5+(a-.5)*.9)/N*wide+(n(vec2(time*1.9+k*7.,seed))-.5)*.34;float w=.017+.030*b*b,e=length((p-vec2(x,-.07))*vec2(1.,.6))/w;m=max(m,exp(-e*e)*smoothstep(b*.20,b*.20+.08,time)*(1.-smoothstep(.45+a*.7,.7+a*.7,mid))*smoothstep(.12,.45,.35*step(mid,.2)+n(vec2(time*2.6+k*3.,a*9.))));}return m;}
 float bar(vec2 p){float c=clamp(full(p.y+(n(vec2(p.x*1.7+seed,time*.6))-.5)*.6),0.,1.);return .97-1.18*pow(c,1.7);}          // au-dessus de quelle valeur une volute se voit
 `;
 // La vitesse : emportée par elle-même, poussée vers le haut là où il y a de la suie, et ses tourbillons rendus à mesure que la grille les efface.
@@ -30,7 +30,7 @@ float cu(vec2 u){return texture(C,u).x;}
 void main(){vec2 uv=UV,e=1./cells,p=place(uv);vec2 v=texture(V,back(p-texture(V,uv).xy*dt)).xy;float in_=inside(p);
   float c=cu(uv);vec2 g=vec2(abs(cu(uv+vec2(e.x,0)))-abs(cu(uv-vec2(e.x,0))),abs(cu(uv+vec2(0,e.y)))-abs(cu(uv-vec2(0,e.y))));g/=length(g)+1e-3;v+=dt*.40*clamp(c,-30.,30.)*vec2(g.y,-g.x);
   vec2 q=p*Z*vec2(4.2,3.4)+vec2(seed*3.,-time*2.2);float jet=n(q)*.65+n(q*2.3+5.)*.35;
-  float ww=texture(D,uv).w,sr=wisps(p);v.y+=dt*ww*6.*(1.-in_);v.y=mix(v.y,1.5+1.2*n(vec2(p.x*9.,seed+time*2.)),(1.-exp(-dt*30.))*min(sr*1.5,1.));vec2 z=p*3.4+vec2(seed*2.,-time*.9);float n0=n(z)+.5*n(z*2.3+7.),nx=n(z+vec2(.05,0))+.5*n((z+vec2(.05,0))*2.3+7.),ny=n(z+vec2(0,.05))+.5*n((z+vec2(0,.05))*2.3+7.);
+  float ww=texture(D,uv).w,sr=wisps(p);v.y+=dt*ww*6.*(1.-in_);v.y=mix(v.y,1.9+1.3*n(vec2(p.x*9.,seed+time*2.)),(1.-exp(-dt*30.))*min(sr*1.5,1.));vec2 z=p*3.4+vec2(seed*2.,-time*.9);float n0=n(z)+.5*n(z*2.3+7.),nx=n(z+vec2(.05,0))+.5*n((z+vec2(.05,0))*2.3+7.),ny=n(z+vec2(0,.05))+.5*n((z+vec2(0,.05))*2.3+7.);
   v+=(vec2(ny-n0,n0-nx)*20.*.75+vec2(0,.95)-v)*(1.-exp(-dt*3.2))*(1.-in_)*(1.-min(sr*1.5,1.));          // l'air tourne déjà quand la fumée arrive : elle s'y enroule au lieu de monter droit
   float want=rise*mix(.35,1.75,jet);v.y+=(want-v.y)*(1.-exp(-dt*(6.*in_+.25)));v.x+=dt*(n(q*1.4+17.)-.5)*rise*mix(15.,8.,full(p.y))*in_;v.x*=smoothstep(0.,.10,uv.x)*smoothstep(1.,.90,uv.x);o=vec4(clamp(v,-6.,6.),0,1);}`;
 const CURL = HEAD + `uniform sampler2D V;
@@ -44,7 +44,7 @@ const SOOT = HEAD + `uniform sampler2D V,D;                                     
 void main(){vec2 uv=UV,p=place(uv),v=soft(V,uv).xy;v=soft(V,back(p-v*dt*.5)).xy;vec2 o_=p-v*dt;vec4 d=texture(D,back(o_));float r_=.0065,far=(texture(D,back(o_+vec2(r_,0))).w+texture(D,back(o_-vec2(r_,0))).w+texture(D,back(o_+vec2(0,r_))).w+texture(D,back(o_-vec2(0,r_))).w)*.25;d.w=mix(d.w,far,1.-exp(-dt*22.));          // les volutes s'élargissent et s'éclaircissent en montant
   float i=inside(p);
   vec2 q=(p-vec2(0,gone*.9))*Z*vec2(5.6,5.0)+seed;q+=(vec2(n(q*1.2+time*.8),n(q*1.2+11.-time*.7))-.5)*1.7;float f=fbm(q);f=mix(f,1.-abs(2.*f-.94)*1.25,.35);
-  d.y=mix(d.y,f,1.-exp(-dt*mix(16.,1.5,smoothstep(0.,.5,d.x))));d.x=mix(d.x*exp(-dt*3.),1.15,(1.-exp(-dt*16.))*i);d.w=max(d.w*exp(-dt*.35),wisps(p));d.z=mix(d.z,veil(p),1.-exp(-dt*mix(16.,.45,smoothstep(0.,.5,d.x))));d.x=max(d.x,0.);o=d;}`;
+  d.y=mix(d.y,f,1.-exp(-dt*mix(16.,1.5,smoothstep(0.,.5,d.x))));d.x=mix(d.x*exp(-dt*3.),1.15,(1.-exp(-dt*16.))*i);d.w=max(d.w*exp(-dt*.6),wisps(p));d.z=mix(d.z,veil(p),1.-exp(-dt*mix(16.,.45,smoothstep(0.,.5,d.x))));d.x=max(d.x,0.);o=d;}`;
 // Son dessin : une matière douce, plus ou moins épaisse, éclairée d'en haut à gauche. L'ombre d'un point vient de ce que la lumière traverse avant lui, près et loin : c'est ce qui donne les rondeurs. Les bords s'amincissent en voiles.
 const SHOW = HEAD + `uniform sampler2D D; uniform float dir,over; uniform vec2 res;
 float bayer(vec2 c){ivec2 q=ivec2(c)&3;int k=q.y*4+q.x;int b[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);return (float(b[k])+.5)/16.;}
@@ -56,7 +56,7 @@ void main(){vec2 px=gl_FragCoord.xy,p=px/res.y;if(dir<0.)p.y=1.-p.y;float b=baye
   v*=.30+1.15*smoothstep(.30,.72,n((p-vec2(0,gone*.8))*Z*vec2(1.9,1.6)+seed*3.)+.30*(1.-full(p.y)));          // de grands pans restent dans le noir, le front prend plus de lumière
   v*=.95;v=.92*(1.-exp(-1.35*v));v=floor(clamp(v,0.,1.)*8.+b2)/8.;o=vec4(mix(vec3(.014,.018,.019),vec3(.27,.335,.322),v),1);}`;
 
-const THICK = 2 * (MASS + VEIL), FROM = -0.6, TO = 1.6 + THICK, LINES = 176, INK = 720, ROUNDS = 16;
+const THICK = 2 * (MASS + VEIL), FROM = -0.15, TO = 1.2 + THICK, LINES = 176, INK = 720, ROUNDS = 16;
 export class Smoke {
   // lasts : la durée du passage, en secondes
   constructor(c, lasts) {
