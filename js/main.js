@@ -1,4 +1,4 @@
-import { COLD, Sheet, grid, level } from './press.js';
+import { Sheet, grid, level, noise } from './press.js';
 
 // La petite main du jeu, l'index tendu (ancien src/ui/cue.js du jeu, point pour point), tournée vers le bas. # : trait clair, + : ombre, - : noir.
 const HAND = `
@@ -38,8 +38,8 @@ const HAND = `
 ........#-------++#....
 .........#------++#....
 .........#-----+++#....
-.........##########....`.trim().split('\n'), W = 23, H = HAND.length, DARK = 0xff0d0c0c;
+.........##########....`.trim().split('\n'), W = 23, H = HAND.length, DARK = 0xff0d0c0c, rgb = (r, g, b) => ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0, BRASS = [DARK, rgb(112, 82, 38), rgb(184, 141, 72), rgb(230, 190, 114)];          // le laiton usé des boutons
 export function pointer() {
   const s = new Sheet(W, H, Math.max(1, Math.round(grid.dpr))); s.px.fill(0);
-  HAND.forEach((row, j) => { for (let i = 0; i < W; i++) { const v = row[i], x = W - 1 - i, y = H - 1 - j; if (v && v !== '.') s.px[y * W + x] = v === '-' ? DARK : COLD[level(x, y, v === '#' ? 245 : 83)] || DARK; } }); s.put(); s.canvas.classList.add('hand'); return s.canvas;
+  HAND.forEach((row, j) => { for (let i = 0; i < W; i++) { const v = row[i], x = W - 1 - i, y = H - 1 - j; if (v && v !== '.') s.px[y * W + x] = v === '-' ? DARK : BRASS[level(x, y, v === '#' ? 250 - 110 * noise(x / 5, y / 6, 4) : 70)]; } }); s.put(); s.canvas.classList.add('hand'); return s.canvas;
 }

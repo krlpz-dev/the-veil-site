@@ -124,7 +124,7 @@ function hand(dt, now) {
 }
 
 // ---- d'un écran à l'autre : un geste, un écran. La nappe de fumée passe une fois et laisse le suivant derrière elle
-const LASTS = 1.25; let cur = -1, aim = 0, pass = null, prev = 0, drawn = 0, tops = [], asked = 0;
+const LASTS = 1.7; let cur = -1, aim = 0, pass = null, prev = 0, drawn = 0, tops = [], asked = 0;
 const near = () => { const y = scrollY + H * 0.5; let i = tops.length - 1; while (i > 0 && y < tops[i]) i--; return i; };
 const typing = () => matchMedia('(pointer:coarse)').matches && document.activeElement?.type === 'email';          // le clavier du téléphone fait bouger la page : on ne change pas d'écran pour autant
 function go(i) { i = clamp(i, 0, secs.length - 1); if (i === aim) return; aim = i; asked = performance.now(); scrollTo({ top: tops[i], behavior: 'instant' }); }
@@ -135,7 +135,7 @@ for (const a of all('a[href^="#"]')) a.addEventListener('click', (e) => { const 
 // Compte comme nouveau geste : une pause, ou une poussée nettement plus forte que la queue. Une molette qu'on tourne sans arrêt avance d'un écran à la fois.
 const wheel = { t: 0, low: 0, top: 0, sum: 0, open: true, at: 0, sign: 0 };
 addEventListener('wheel', (e) => {
-  if (e.ctrlKey) return; e.preventDefault(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const now = performance.now(), d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1), m = Math.abs(d), sign = Math.sign(d); if (!m) return;
+  if (e.ctrlKey) return; e.preventDefault(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const now = e.timeStamp, d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? H : 1), m = Math.abs(d), sign = Math.sign(d); if (!m) return;
   const quiet = now - wheel.t > 170, idle = !pass && aim === cur && now - wheel.at > LASTS * 1000; wheel.t = now;
   if (quiet || sign !== wheel.sign) { wheel.open = true; wheel.sum = 0; wheel.top = 0; wheel.low = m; }
   else if (!wheel.open && idle && (m > wheel.low * 2.5 + 20 || (m >= 50 && m >= wheel.top * 0.9 && now - wheel.at > 1700))) { wheel.open = true; wheel.sum = 0; wheel.top = 0; wheel.low = m; }
@@ -184,7 +184,7 @@ function fits() {
 // ---- départ
 document.body.classList.add('live'); const off = (c) => ({ ok: false, c });
 try { stage = new Stage($('#stage')); if (!stage.ok) throw 0; } catch (e) { if (e) console.error(e); stage = off($('#stage')); $('#stage').style.display = 'none'; $('#reels').style.zIndex = 0; $('#reels').style.filter = 'brightness(.6)'; }
-try { smoke = new Smoke($('#smoke')); } catch (e) { console.error(e); smoke = off($('#smoke')); }
+try { smoke = new Smoke($('#smoke'), LASTS); } catch (e) { console.error(e); smoke = off($('#smoke')); }
 let tongue = /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; try { tongue = localStorage.getItem('veil-tongue') || tongue; } catch {}
 if (!TEXTS[tongue]) tongue = 'fr'; $('#fr').onclick = () => speak('fr', true); $('#en').onclick = () => speak('en', true);
 W = innerWidth; H = innerHeight; setGrid(); speak(tongue); fits(); aim = Math.max(0, secs.findIndex((s) => '#' + s.id === location.hash)); if (!aim) aim = near(); scrollTo({ top: tops[aim], behavior: 'instant' }); enters(aim, performance.now());
