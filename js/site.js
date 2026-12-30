@@ -17,12 +17,12 @@ let W = 0, H = 0, tall = false, T = TEXTS.fr, stage, smoke, ready = false;
 
 // ---- ce qu'il y a derrière chaque écran
 const SIDE = [0.35, 0, 0, 0], NONE = [0, 0, 0, 0];
-const clip = (id) => ({ video: $('#v-' + id), y: 0.5, side: !tall, top: tall && 0.64, gain: 1.15, lamp: 0.5, shade: tall ? NONE : SIDE });
+const clip = (id) => ({ video: $('#v-' + id), y: 0.5, side: !tall, top: tall && 0.64, gain: 1.15, lamp: 0.5, foot: 0.92, shade: tall ? NONE : SIDE });
 const SCENES = {
   ouverture: () => ({ video: film, whole: tall || W / H > 1.7 ? 0.78 : 0.7, lamp: 0, steps: ended ? 28 : 6 }),
   jeu: () => clip('jeu'), combat: () => clip('combat'),
   forces: () => ({ gain: 0.95 }),
-  butin: (t) => ({ file: 'pluie.webp', items: tall ? TALL : WIDE, push: calm.matches ? 1 : 1 - (1 - clamp(t / 3.6)) ** 3.2, gain: 1.05, shade: [0, 0, 0, 0.8] }),
+  butin: (t) => ({ file: 'pluie.webp', items: tall ? TALL : WIDE, push: calm.matches ? 1 : 1 - (1 - clamp(t / 3.6)) ** 3.2, gain: 1.05, foot: 0.96, shade: [0, 0, 0, 0.8] }),
   inscription: () => ({ file: 'hero.webp', x: 0.5, y: 0.3, top: tall && 0.62, gain: 0.8, lamp: 1.5, shade: [0, 0, 0.95, 0] }),
 };
 const secs = all('section').map((e) => ({ e, id: e.id, in: e.firstElementChild, ink: 0 }));
@@ -129,7 +129,7 @@ const typing = () => matchMedia('(pointer:coarse)').matches && document.activeEl
 function go(i) { i = clamp(i, 0, secs.length - 1); if (i === aim) return; aim = i; asked = performance.now(); scrollTo({ top: tops[i], behavior: 'instant' }); }
 const step = (d) => { if (pass || aim !== cur) return false; const was = aim; go(aim + d); return aim !== was; };
 addEventListener('scroll', () => { if (!typing()) { const i = near(); if (i !== aim) { aim = i; asked = performance.now(); } } }, { passive: true });          // la barre de défilement
-for (const a of all('a[href^="#"]')) a.addEventListener('click', (e) => { const i = secs.findIndex((s) => '#' + s.id === a.getAttribute('href')); if (i >= 0) { e.preventDefault(); go(i); } });
+for (const a of all('a[href^="#"]')) a.addEventListener('click', (e) => { const i = secs.findIndex((s) => '#' + s.id === a.getAttribute('href')); if (i >= 0) { e.preventDefault(); if (a.className === 'down') step(1); else go(i); } });
 // La molette et le trackpad. Un trackpad envoie encore une à deux secondes de défilement une fois le doigt levé, de plus en plus faible : cette queue ne compte pas.
 // Compte comme nouveau geste : une pause, ou une poussée nettement plus forte que la queue. Une molette qu'on tourne sans arrêt avance d'un écran à la fois.
 const wheel = { t: 0, low: 0, top: 0, sum: 0, open: true, at: 0, sign: 0 };

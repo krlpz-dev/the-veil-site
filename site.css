@@ -54,9 +54,9 @@ h2.plain{font:21px/1.3 Veil12,serif;text-shadow:var(--halo);text-wrap:balance}
 #ouverture .in{align-items:center;text-align:center}
 .after{position:absolute;inset:calc(50% + max(64px,8vw)) var(--gap) auto;display:grid;justify-items:center;gap:16px}
 .soon{font:21px/1.35 Veil12,serif}
-.down{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));min-height:44px;display:flex;align-items:center;gap:12px;text-decoration:none;text-shadow:var(--halo)}
-.down::after{content:"";width:9px;height:9px;border:solid var(--bone);border-width:0 1.500px 1.500px 0;transform:rotate(45deg);animation:fall 2.4s infinite}
-@keyframes fall{0%,100%{translate:0 -4px;opacity:.4}50%{translate:0 3px;opacity:1}}
+.down{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:max(14px,env(safe-area-inset-bottom,0px));min-height:44px;display:flex;align-items:center;gap:12px;text-decoration:none;text-shadow:var(--halo)}
+.down::after{content:"";width:10px;height:10px;border:solid var(--pale);border-width:0 1.500px 1.500px 0;transform:rotate(45deg);animation:fall 2s ease-in-out infinite}.down:hover{color:var(--pale)}.down:hover::after{border-color:#f0cd8a}
+@keyframes fall{0%{translate:0 -9px;opacity:0}22%,72%{opacity:1}100%{translate:0 7px;opacity:0}}
 
 /* laiton vieilli : la plaque est imprimée par site.js, la couleur unie est là en attendant */
 .brass{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 34px 11px;font:21px/1.15 Veil12,serif;text-align:center;text-decoration:none;color:#120c05;background:#a9803f 0 0/100% 100%;image-rendering:pixelated;filter:drop-shadow(0 0 18px #070909);transition:filter .25s}
@@ -85,12 +85,12 @@ details{position:relative}details p{position:absolute;z-index:2;bottom:48px;left
 
 @media(min-width:761px) and (min-height:521px){.name{top:calc(46px + env(safe-area-inset-top,0px))}header{padding-top:calc(22px + env(safe-area-inset-top,0px))}}
 @media(max-width:760px),(max-aspect-ratio:19/20){
- .side{justify-content:flex-end}
+ .side{justify-content:flex-end;padding-bottom:104px}
  .side .col{width:min(560px,100%);margin-inline:auto}
 }
 @media(max-width:760px){
  body{font-size:18px}
- .in{gap:14px;padding:70px 20px max(34px,calc(18px + env(safe-area-inset-bottom,0px)))}
+ .in{gap:14px;padding:70px 20px max(34px,calc(18px + env(safe-area-inset-bottom,0px)))}.in:has(>.down){padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  .col{gap:14px}
  header{gap:4px;padding-inline:14px;font-size:17px}.tongue{margin:0 0 0 -5px;font-size:14px}.tongue button{padding:0 5px}#sound{min-width:40px;justify-content:center;margin-right:auto}#sound span{display:none}
  .three{grid-template-columns:1fr;gap:26px;width:min(440px,100%)}
@@ -104,8 +104,8 @@ details{position:relative}details p{position:absolute;z-index:2;bottom:48px;left
  .in{padding-top:56px;padding-bottom:12px;gap:10px}.col{gap:10px;width:min(400px,46%)!important;margin:0!important}.side{justify-content:center}
  body{font-size:17px}h2.plain{font-size:21px}
  .three{grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:6px;width:100%}.three article{display:flex;gap:6px;text-align:center}.three p{font-size:16px;line-height:1.3}.three canvas{margin:0}
- .soon,#ouverture .down{display:none}
+ .soon,#ouverture .down,#forces .down{display:none}.down{bottom:0}
  .line{flex-direction:row}.yes span{text-wrap:balance}
 .line input{flex:1;height:46px}.brass{min-height:46px;padding-block:4px 7px}.after{gap:6px}form{gap:4px}.yes{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){.down::after{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.down::after{animation:none;translate:0 -2px}*{transition:none!important}}
