@@ -5,7 +5,7 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
 import { TEXTS } from '../js/texts.js'; import { ASK, PRESS } from './questions.mjs';
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), arg = (n, d = '') => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; };
-const BASE = arg('base', 'https://theveilrpg.com/'), EDITOR = arg('editeur'), CONTACT = arg('contact'), NAME = 'The Veil: A Dark Odyssey';
+const BASE = arg('base', 'https://theveilrpg.com/'), EDITOR = arg('editeur', 'Prismatic'), CONTACT = arg('contact', 'contact@theveilrpg.com'), NAME = 'The Veil: A Dark Odyssey';
 const PATHS = { en: '', fr: 'fr/', de: 'de/', ja: 'ja/', ko: 'ko/', zh: 'zh-hant/' }, TAG = { en: 'en', fr: 'fr', de: 'de', ja: 'ja', ko: 'ko', zh: 'zh-Hant' }, OG = { en: 'en_US', fr: 'fr_FR', de: 'de_DE', ja: 'ja_JP', ko: 'ko_KR', zh: 'zh_TW' }, CODES = { en: 'EN', fr: 'FR', de: 'DE', ja: '日本語', ko: '한국어', zh: '繁中' }, FULL = { en: 'English', fr: 'Français', de: 'Deutsch', ja: '日本語', ko: '한국어', zh: '繁體中文' }, LANGS = Object.keys(PATHS);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'), put = (f, s) => { const p = path.join(DIR, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
 let model = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
