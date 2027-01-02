@@ -82,20 +82,23 @@ function plates() {                                                             
   }
 }
 
+// Les films et le son peuvent venir d'une autre adresse (<meta name="media">, vide : ce dossier). Il faut alors crossOrigin, la scène les redessine.
+const MEDIA = $('meta[name=media]')?.content || ''; if (MEDIA) for (const v of all('video')) v.crossOrigin = 'anonymous';
+
 // ---- le film, une fois, puis le nom du jeu et le formulaire dessous
 let ended = false;
-function reel() { const k = W > H ? 'wide' : 'tall'; if (film.dataset.k === k) return; film.dataset.k = k; const t = film.currentTime; film.poster = `img/film-${k}.jpg`; film.src = `film-${k}.mp4`; film.addEventListener('loadedmetadata', () => { if (ended) film.currentTime = film.duration - 0.04; else if (t) film.currentTime = t; }, { once: true }); }
+function reel() { const k = W > H ? 'wide' : 'tall'; if (film.dataset.k === k) return; film.dataset.k = k; const t = film.currentTime; film.poster = `img/film-${k}.jpg`; film.src = `${MEDIA}film-${k}.mp4`; film.addEventListener('loadedmetadata', () => { if (ended) film.currentTime = film.duration - 0.04; else if (t) film.currentTime = t; }, { once: true }); }
 function ends() { if (ended) return; ended = true; film.pause(); $('.after').hidden = false; $('.after').append($('#ouverture .down')); plates(); secs[0].parts = null; secs[0].ink = 0; hears(); }
 film.onended = ends;
 $('#again').onclick = () => { ended = false; $('.after').hidden = true; $('.after').after($('#ouverture .down')); film.currentTime = 0; secs[0].parts = null; };
 // Le nom est au milieu de la dernière image, et descend 78 points sous ce milieu : le formulaire se pose juste dessous.
 function under() { const [w, h] = W > H ? [1280, 720] : [720, 1280], big = Math.max(W / w, H / h), all_ = Math.min(W / w, H / h), k = all_ / big >= SCENES.ouverture().whole ? big : all_; $('.after').style.top = H / 2 + 78 * k + (H < 520 ? 2 : 14) + 'px'; }
-const roll = (v) => { if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; v.load(); } };
+const roll = (v) => { if (v.dataset.src) { v.src = MEDIA + v.dataset.src; delete v.dataset.src; v.load(); } };
 
 // ---- le son : celui du film, puis un fond d'ambiance du jeu
 let loud = false; const air = new Audio(); air.loop = true; air.preload = 'none';
 function hears() { const b = $('#sound'); b.setAttribute('aria-pressed', loud); b.setAttribute('aria-label', loud ? T.off : T.on); b.title = loud ? T.off : T.on; }
-$('#sound').onclick = () => { loud = !loud; film.muted = !loud; if (loud) { if (!air.src) air.src = 'fond.mp3'; air.volume = 0; air.play().catch(() => {}); } hears(); };
+$('#sound').onclick = () => { loud = !loud; film.muted = !loud; if (loud) { if (!air.src) air.src = MEDIA + 'fond.mp3'; air.volume = 0; air.play().catch(() => {}); } hears(); };
 function mix(dt, onFilm) { film.volume = clamp(film.volume + (onFilm ? dt : -dt) * 1.6); const want = loud && !(onFilm && !ended) ? 0.55 : 0; air.volume = clamp(air.volume + clamp(want - air.volume, -dt, dt)); if (!want && air.volume < 0.02) { if (!air.paused) air.pause(); } else if (want && air.paused && air.src) air.play().catch(() => {}); }
 
 // ---- devant : cendres, étoiles, lames tracées
