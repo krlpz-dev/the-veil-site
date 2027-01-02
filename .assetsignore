@@ -1,0 +1,9 @@
+.git
+.assetsignore
+.wrangler
+outils
+node_modules
+README.md
+wrangler.jsonc
+/*.mp4
+/*.mp3
