@@ -1,2 +1,3 @@
 // Le site chez Cloudflare : des fichiers, sans programme, donc gratuits et sans limite de trafic.
-{ "name": "the-veil-site", "compatibility_date": "2026-12-01", "assets": { "directory": "." } }
+{ "name": "the-veil-site", "compatibility_date": "2026-12-01", "workers_dev": true, "preview_urls": false, "assets": { "directory": "." },
+  "routes": [{ "pattern": "theveilrpg.com", "custom_domain": true }] }
