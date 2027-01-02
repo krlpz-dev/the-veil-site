@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko" data-tongue="ko">
+<head>
+<meta charset="utf-8">
+<title>The Veil: A Dark Odyssey | 모바일 다크 판타지 소울라이크</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070909">
+<meta name="description" content="손안에서 즐기는 다크 판타지 소울라이크 로그라이트. iPhone, iPad, Android에서 혼자 또는 2~3인 협동으로 플레이합니다. 사전 등록하면 출시 소식을 보내 드립니다.">
+<link rel="icon" href="../img/eye.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/veil-24.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<meta name="robots" content="noindex, nofollow">
+<!-- ouverture -->
+<link rel="canonical" href="https://theveilrpg.com/ko/">
+<link rel="alternate" hreflang="en" href="https://theveilrpg.com/">
+<link rel="alternate" hreflang="fr" href="https://theveilrpg.com/fr/">
+<link rel="alternate" hreflang="de" href="https://theveilrpg.com/de/">
+<link rel="alternate" hreflang="ja" href="https://theveilrpg.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://theveilrpg.com/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://theveilrpg.com/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://theveilrpg.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Veil: A Dark Odyssey">
+<meta property="og:title" content="The Veil: A Dark Odyssey | 모바일 다크 판타지 소울라이크">
+<meta property="og:description" content="손안에서 즐기는 다크 판타지 소울라이크 로그라이트. iPhone, iPad, Android에서 혼자 또는 2~3인 협동으로 플레이합니다. 사전 등록하면 출시 소식을 보내 드립니다.">
+<meta property="og:url" content="https://theveilrpg.com/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://theveilrpg.com/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Veil: A Dark Odyssey">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theveilrpg.com/#site","url":"https://theveilrpg.com/","name":"The Veil: A Dark Odyssey","alternateName":["The Veil","The Veil RPG","theveilrpg.com"],"inLanguage":["en","fr","de","ja","ko","zh-Hant"]},{"@type":"WebPage","@id":"https://theveilrpg.com/ko/","url":"https://theveilrpg.com/ko/","name":"The Veil: A Dark Odyssey | 모바일 다크 판타지 소울라이크","description":"손안에서 즐기는 다크 판타지 소울라이크 로그라이트. iPhone, iPad, Android에서 혼자 또는 2~3인 협동으로 플레이합니다. 사전 등록하면 출시 소식을 보내 드립니다.","inLanguage":"ko","isPartOf":{"@id":"https://theveilrpg.com/#site"},"about":{"@id":"https://theveilrpg.com/#jeu"}},{"@type":"VideoGame","@id":"https://theveilrpg.com/#jeu","name":"The Veil: A Dark Odyssey","alternateName":["The Veil","The Veil RPG"],"url":"https://theveilrpg.com/","genre":["Action RPG","Souls-like","Rogue-lite","Hack and slash","Dark fantasy"],"gamePlatform":["iPhone","iPad","Android"],"operatingSystem":"iOS, iPadOS, Android","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":3},"inLanguage":["fr","en"],"image":["https://theveilrpg.com/img/partage.jpg","https://theveilrpg.com/img/jeu/the-veil-artwork.jpg","https://theveilrpg.com/img/jeu/the-veil-combat.jpg","https://theveilrpg.com/img/jeu/the-veil-biomes.jpg","https://theveilrpg.com/img/jeu/the-veil-co-op.jpg"],"description":"The Veil: A Dark Odyssey는 iPhone, iPad, Android용 게임입니다. 손안에서 즐기는 소울라이크이자 다크 판타지 로그라이트이며, 혼자서도 2~3인 협동으로도 플레이할 수 있습니다."}]}</script>
+<!-- /ouverture -->
+</head>
+<body>
+<a class="skip" href="#inscription" data-t="cta">사전 등록</a>
+
+<div id="reels" aria-hidden="true">
+  <video id="film" muted playsinline preload="auto" tabindex="-1"></video>
+  <video id="v-jeu" muted loop playsinline preload="none" tabindex="-1" poster="../img/jeu.jpg" data-src="jeu.mp4"></video>
+  <video id="v-combat" muted loop playsinline preload="none" tabindex="-1" poster="../img/combat.jpg" data-src="combat.mp4"></video>
+</div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="smoke" aria-hidden="true"></canvas>
+
+<header>
+  <a class="name" href="#ouverture">The Veil</a>
+  <label class="tongue"><span id="code" aria-hidden="true">한국어</span><select id="tongue" aria-label="언어"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko" selected>한국어</option><option value="zh" lang="zh-Hant">繁體中文</option></select></label>
+  <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M18.5 6.500q4 5.500 0 11"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span data-t="sound">소리</span></button>
+  <a class="join" href="#inscription" data-t="menu">사전 등록</a>
+</header>
+
+<main>
+  <section id="ouverture"><div class="in">
+    <h1 class="hid">The Veil: A Dark Odyssey</h1>
+    <div class="after" hidden>
+      <p class="soon" data-t="soon">iPhone, iPad, Android로 출시 예정</p>
+      <div class="form"></div>
+    </div>
+    <a class="down" href="#jeu"><span data-t="down">게임 알아보기</span></a>
+  </div></section>
+
+  <section id="jeu"><div class="in side"><div class="col">
+    <h2 data-w="kind">손안의 소울라이크</h2>
+    <p data-t="kind_p">The Veil은 손안에서 즐기는 소울라이크 로그라이트입니다. 세계는 회차마다 바뀌고, 죽으면 생존자를 골라 다시 시작합니다. 혼자서도, 2~3인 협동으로도 플레이할 수 있습니다.</p>
+    <a class="down" href="#combat"><span data-t="down_combat">전투 알아보기</span></a>
+  </div></div></section>
+
+  <section id="combat"><div class="in side"><div class="col">
+    <h2 data-w="fight">처절한 전투</h2>
+    <p data-t="fight_p">전투는 빠르고 정확하며 손맛이 있습니다. 엄지로 선을 그어 베고, 피하고, 쳐냅니다. 지역을 지날수록 어려워져, 혼자서도 협동으로도 만만치 않습니다.</p>
+    <a class="down" href="#forces"><span data-t="down_forces">특징 보기</span></a>
+  </div></div></section>
+
+  <section id="forces"><div class="in mid">
+    <div class="three" id="three"><article><h3>압도적인 보스</h3><p>보스마다 고유한 공격이 있고, 그 움직임을 읽을 줄 알아야 쓰러뜨릴 수 있습니다.</p></article><article><h3>나만의 빌드</h3><p>레벨이 오를 때마다 카드 세 장 가운데 한 장을 고릅니다. 카드의 효과는 무기, 주문, 장신구의 효과에 더해집니다.</p></article><article><h3>매번 다른 여정</h3><p>장소와 만남, 아이템이 회차마다 바뀌고, 선택에는 결과가 따릅니다.</p></article></div>
+    <a class="brass" href="#inscription" data-t="cta">사전 등록</a>
+    <a class="down" href="#butin"><span data-t="down_butin">아이템 보기</span></a>
+  </div></section>
+
+  <section id="butin"><div class="in mid">
+    <h2 data-w="loot">200종이 넘는 아이템</h2>
+    <p data-t="loot_p">무기, 갑옷, 장신구, 유물을 서로 다른 13개 지역에서 찾을 수 있습니다.</p>
+    <a class="down" href="#inscription"><span data-t="down_form">출시 소식 받기</span></a>
+  </div></section>
+
+  <section id="inscription"><div class="in last">
+    <h2 class="plain" data-t="form_p">메일 주소를 남기면 출시일에 메일로 알려 드립니다.</h2>
+    <div class="form"></div>
+    <footer>
+      <details><summary data-t="priv">내 정보</summary><p data-t="priv_p">주소는 게임 출시를 알리는 데만 씁니다. 메일 발송 서비스인 Brevo에 보관하며, 판매하지 않습니다. 모든 메일에는 수신을 취소하고 주소를 지우는 링크가 있습니다.</p></details>
+      <a href="#ouverture" id="again" data-t="again">영상 다시 보기</a>
+      <a class="page" data-t="faq" data-page="faq" href="faq/" hidden>자주 묻는 질문</a>
+      <a class="page" data-t="privacy" data-page="confidentialite" href="../confidentialite/?lang=ko" hidden>개인정보 처리방침</a>
+      <a class="page" data-t="terms" data-page="regles" href="../regles/?lang=ko" hidden>이용 약관</a>
+      <a class="page" data-t="legal" data-page="mentions" href="../mentions/?lang=ko" hidden>운영자 정보</a>
+      <span>© 2026 The Veil</span>
+    </footer>
+  </div></section>
+</main>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ export const TEXTS = {
     form_p: 'Laissez votre adresse pour recevoir un mail le jour de la sortie.', mail: 'Votre adresse mail', ok: 'J’accepte de recevoir un mail pour la sortie de The Veil. Je peux me retirer à tout moment.',
     bad: 'Cette adresse ne semble pas complète.', agree: 'Cochez la case pour recevoir le mail.', wait: 'Envoi…', done: 'Votre adresse est notée. Ouvrez le mail que nous venons d’envoyer pour la confirmer.', mock: 'Le formulaire fonctionne. Ceci est une maquette, votre adresse n’est pas enregistrée.', fail: 'L’envoi a échoué. Réessayez dans un instant.',
     priv: 'Vos données', priv_p: 'Votre adresse sert seulement à vous avertir de la sortie du jeu. Elle est gardée chez Brevo, le service qui envoie nos mails, et n’est jamais vendue. Chaque mail contient un lien pour vous retirer et l’effacer.', again: 'Revoir le film',
-    about: 'The Veil, un Souls-like de poche. Préinscrivez-vous pour être averti de la sortie.', terms: 'Conditions', legal: 'Mentions légales', privacy: 'Confidentialité', tongue: 'Langue',
+    title: 'The Veil: A Dark Odyssey | Souls-like mobile, dark fantasy', about: 'Souls-like de poche et rogue-lite dark fantasy sur iPhone, iPad et Android, en solo ou en co-op à 2 ou 3. Préinscrivez-vous pour être averti de la sortie.', faq: 'Questions', terms: 'Conditions', legal: 'Mentions légales', privacy: 'Confidentialité', tongue: 'Langue',
   },
   en: {
     cta: 'Pre-register', menu: 'Pre-register', sound: 'Sound', on: 'Turn the sound on', off: 'Turn the sound off', down: 'Discover the game', down_combat: 'Discover the combat', down_forces: 'See the key points', down_butin: 'See the items', down_form: 'Hear about the release',
@@ -22,7 +22,7 @@ export const TEXTS = {
     form_p: 'Leave your address to get an email on the day of the release.', mail: 'Your email address', ok: 'I agree to receive an email about the release of The Veil. I can opt out at any time.',
     bad: 'This address does not look complete.', agree: 'Tick the box to receive the email.', wait: 'Sending…', done: 'Your address is saved. Open the email we have just sent to confirm it.', mock: 'The form works. This is a mock-up, so your address has not been saved.', fail: 'It could not be sent. Try again in a moment.',
     priv: 'Your data', priv_p: 'Your address is only used to tell you when the game is out. It is kept by Brevo, the service that sends our emails, and is never sold. Every email has a link to opt out and erase it.', again: 'Watch the film again',
-    about: 'The Veil, a pocket Souls-like. Pre-register to hear about the release.', terms: 'Terms', legal: 'Legal notice', privacy: 'Privacy', tongue: 'Language',
+    title: 'The Veil: A Dark Odyssey | Dark fantasy Souls-like for mobile', about: 'A pocket Souls-like and dark fantasy rogue-lite for iPhone, iPad and Android, solo or in co-op for 2 or 3. Pre-register to hear about the release.', faq: 'Questions', terms: 'Terms', legal: 'Legal notice', privacy: 'Privacy', tongue: 'Language',
   },
   ja: {
     cta: '事前登録', menu: '事前登録', sound: '音', on: '音を出す', off: '音を消す', down: 'ゲームを見る', down_combat: '戦いを見る', down_forces: '特徴を見る', down_butin: 'アイテムを見る', down_form: '配信開始の知らせを受け取る',
@@ -34,7 +34,7 @@ export const TEXTS = {
     form_p: '配信開始日にメールでお知らせします。', mail: 'メールアドレス', ok: 'The Veilの配信開始をメールで受け取ることに同意します。いつでも解除できます。',
     bad: 'メールアドレスが正しくないようです。', agree: 'メールを受け取るには、チェックを入れてください。', wait: '送信中…', done: 'アドレスを登録しました。お送りしたメールを開いて、確認を済ませてください。', mock: 'フォームは動作しています。これは試作のため、アドレスは保存されません。', fail: '送信できませんでした。少し待ってから、もう一度お試しください。',
     priv: 'データの扱い', priv_p: 'アドレスは、ゲームの配信開始をお知らせするためだけに使います。メール配信サービスのBrevoで保管し、販売することはありません。どのメールからも、リンクで登録を解除して削除できます。', again: 'もう一度映像を見る',
-    about: '手のひらで遊ぶダークファンタジーのソウルライク、The Veil。事前登録で、配信開始をお知らせします。', terms: '利用規約', legal: '運営者情報', privacy: 'プライバシー', tongue: '言語',
+    title: 'The Veil: A Dark Odyssey | スマホで遊ぶダークファンタジーのソウルライク', about: '手のひらで遊ぶダークファンタジーのソウルライク・ローグライト。iPhone、iPad、Android対応、一人でも2〜3人の協力プレイでも。事前登録で配信開始をお知らせします。', faq: 'よくある質問', terms: '利用規約', legal: '運営者情報', privacy: 'プライバシー', tongue: '言語',
   },
   ko: {
     cta: '사전 등록', menu: '사전 등록', sound: '소리', on: '소리 켜기', off: '소리 끄기', down: '게임 알아보기', down_combat: '전투 알아보기', down_forces: '특징 보기', down_butin: '아이템 보기', down_form: '출시 소식 받기',
@@ -46,7 +46,7 @@ export const TEXTS = {
     form_p: '메일 주소를 남기면 출시일에 메일로 알려 드립니다.', mail: '메일 주소', ok: 'The Veil 출시 안내 메일을 받는 데 동의합니다. 언제든 취소할 수 있습니다.',
     bad: '주소가 올바르지 않은 것 같습니다.', agree: '메일을 받으려면 칸에 체크해 주세요.', wait: '보내는 중…', done: '주소가 등록되었습니다. 방금 보낸 메일을 열어 확인해 주세요.', mock: '양식이 작동합니다. 시안이므로 주소는 저장되지 않습니다.', fail: '보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.',
     priv: '내 정보', priv_p: '주소는 게임 출시를 알리는 데만 씁니다. 메일 발송 서비스인 Brevo에 보관하며, 판매하지 않습니다. 모든 메일에는 수신을 취소하고 주소를 지우는 링크가 있습니다.', again: '영상 다시 보기',
-    about: '손안에서 즐기는 다크 판타지 소울라이크, The Veil. 사전 등록하면 출시 소식을 보내 드립니다.', terms: '이용 약관', legal: '운영자 정보', privacy: '개인정보 처리방침', tongue: '언어',
+    title: 'The Veil: A Dark Odyssey | 모바일 다크 판타지 소울라이크', about: '손안에서 즐기는 다크 판타지 소울라이크 로그라이트. iPhone, iPad, Android에서 혼자 또는 2~3인 협동으로 플레이합니다. 사전 등록하면 출시 소식을 보내 드립니다.', faq: '자주 묻는 질문', terms: '이용 약관', legal: '운영자 정보', privacy: '개인정보 처리방침', tongue: '언어',
   },
   zh: {
     cta: '事前登錄', menu: '事前登錄', sound: '聲音', on: '開啟聲音', off: '關閉聲音', down: '認識這款遊戲', down_combat: '看看戰鬥', down_forces: '看看特色', down_butin: '看看物品', down_form: '上市時通知我',
@@ -58,7 +58,7 @@ export const TEXTS = {
     form_p: '留下信箱，上市當天會寄信通知你。', mail: '電子郵件', ok: '我同意接收 The Veil 的上市通知信，並可隨時取消。',
     bad: '這個信箱似乎不完整。', agree: '請勾選方框以接收通知信。', wait: '傳送中…', done: '已記下你的信箱。請打開我們剛寄出的信完成確認。', mock: '表單運作正常。這是試作版，不會儲存你的信箱。', fail: '傳送失敗，請稍後再試。',
     priv: '你的資料', priv_p: '你的信箱只用來通知遊戲上市，由寄信服務 Brevo 保管，絕不出售。每封信都附有連結，可取消訂閱並刪除信箱。', again: '重看影片',
-    about: '掌上黑暗奇幻類魂遊戲 The Veil。事前登錄，上市時通知你。', terms: '使用條款', legal: '營運者資訊', privacy: '隱私權政策', tongue: '語言',
+    title: 'The Veil: A Dark Odyssey | 手機黑暗奇幻類魂遊戲', about: '掌上黑暗奇幻類魂 Roguelite，登上 iPhone、iPad 與 Android，可獨自遊玩，也可2至3人合作。事前登錄，上市時通知你。', faq: '常見問題', terms: '使用條款', legal: '營運者資訊', privacy: '隱私權政策', tongue: '語言',
   },
   de: {
     cta: 'Vormerken', menu: 'Vormerken', sound: 'Ton', on: 'Ton einschalten', off: 'Ton ausschalten', down: 'Das Spiel entdecken', down_combat: 'Den Kampf entdecken', down_forces: 'Die Stärken ansehen', down_butin: 'Die Items ansehen', down_form: 'Zum Start Bescheid bekommen',
@@ -70,6 +70,6 @@ export const TEXTS = {
     form_p: 'Hinterlass deine Adresse, dann bekommst du zum Start eine Mail.', mail: 'Deine Mailadresse', ok: 'Ich möchte eine Mail zum Start von The Veil erhalten. Ich kann mich jederzeit abmelden.',
     bad: 'Die Adresse scheint unvollständig zu sein.', agree: 'Setz das Häkchen, um die Mail zu erhalten.', wait: 'Wird gesendet …', done: 'Deine Adresse ist notiert. Öffne die Mail, die wir dir gerade geschickt haben, um sie zu bestätigen.', mock: 'Das Formular funktioniert. Dies ist ein Entwurf, deine Adresse wird nicht gespeichert.', fail: 'Das Senden hat nicht geklappt. Versuch es gleich noch einmal.',
     priv: 'Deine Daten', priv_p: 'Deine Adresse dient nur dazu, dir den Start des Spiels mitzuteilen. Sie liegt bei Brevo, dem Dienst für unsere Mails, und wird nie verkauft. Jede Mail enthält einen Link, um dich abzumelden und sie zu löschen.', again: 'Film noch einmal ansehen',
-    about: 'The Veil, ein Souls-like für die Hosentasche. Jetzt vormerken und zum Start eine Mail bekommen.', terms: 'Regeln', legal: 'Impressum', privacy: 'Datenschutz', tongue: 'Sprache',
+    title: 'The Veil: A Dark Odyssey | Dark-Fantasy-Souls-like fürs Handy', about: 'Souls-like für die Hosentasche und Dark-Fantasy-Roguelite für iPhone, iPad und Android, solo oder im Koop zu zweit oder zu dritt. Jetzt vormerken.', faq: 'Fragen', terms: 'Regeln', legal: 'Impressum', privacy: 'Datenschutz', tongue: 'Sprache',
   },
 };

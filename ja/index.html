@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja" data-tongue="ja">
+<head>
+<meta charset="utf-8">
+<title>The Veil: A Dark Odyssey | スマホで遊ぶダークファンタジーのソウルライク</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070909">
+<meta name="description" content="手のひらで遊ぶダークファンタジーのソウルライク・ローグライト。iPhone、iPad、Android対応、一人でも2〜3人の協力プレイでも。事前登録で配信開始をお知らせします。">
+<link rel="icon" href="../img/eye.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/veil-24.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<meta name="robots" content="noindex, nofollow">
+<!-- ouverture -->
+<link rel="canonical" href="https://theveilrpg.com/ja/">
+<link rel="alternate" hreflang="en" href="https://theveilrpg.com/">
+<link rel="alternate" hreflang="fr" href="https://theveilrpg.com/fr/">
+<link rel="alternate" hreflang="de" href="https://theveilrpg.com/de/">
+<link rel="alternate" hreflang="ja" href="https://theveilrpg.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://theveilrpg.com/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://theveilrpg.com/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://theveilrpg.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Veil: A Dark Odyssey">
+<meta property="og:title" content="The Veil: A Dark Odyssey | スマホで遊ぶダークファンタジーのソウルライク">
+<meta property="og:description" content="手のひらで遊ぶダークファンタジーのソウルライク・ローグライト。iPhone、iPad、Android対応、一人でも2〜3人の協力プレイでも。事前登録で配信開始をお知らせします。">
+<meta property="og:url" content="https://theveilrpg.com/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://theveilrpg.com/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Veil: A Dark Odyssey">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theveilrpg.com/#site","url":"https://theveilrpg.com/","name":"The Veil: A Dark Odyssey","alternateName":["The Veil","The Veil RPG","theveilrpg.com"],"inLanguage":["en","fr","de","ja","ko","zh-Hant"]},{"@type":"WebPage","@id":"https://theveilrpg.com/ja/","url":"https://theveilrpg.com/ja/","name":"The Veil: A Dark Odyssey | スマホで遊ぶダークファンタジーのソウルライク","description":"手のひらで遊ぶダークファンタジーのソウルライク・ローグライト。iPhone、iPad、Android対応、一人でも2〜3人の協力プレイでも。事前登録で配信開始をお知らせします。","inLanguage":"ja","isPartOf":{"@id":"https://theveilrpg.com/#site"},"about":{"@id":"https://theveilrpg.com/#jeu"}},{"@type":"VideoGame","@id":"https://theveilrpg.com/#jeu","name":"The Veil: A Dark Odyssey","alternateName":["The Veil","The Veil RPG"],"url":"https://theveilrpg.com/","genre":["Action RPG","Souls-like","Rogue-lite","Hack and slash","Dark fantasy"],"gamePlatform":["iPhone","iPad","Android"],"operatingSystem":"iOS, iPadOS, Android","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":3},"inLanguage":["fr","en"],"image":["https://theveilrpg.com/img/partage.jpg","https://theveilrpg.com/img/jeu/the-veil-artwork.jpg","https://theveilrpg.com/img/jeu/the-veil-combat.jpg","https://theveilrpg.com/img/jeu/the-veil-biomes.jpg","https://theveilrpg.com/img/jeu/the-veil-co-op.jpg"],"description":"The Veil: A Dark Odysseyは、iPhone、iPad、Android向けのゲームです。手のひらで遊ぶソウルライクであり、ダークファンタジーのローグライトです。一人でも、2〜3人の協力プレイでも遊べます。"}]}</script>
+<!-- /ouverture -->
+</head>
+<body>
+<a class="skip" href="#inscription" data-t="cta">事前登録</a>
+
+<div id="reels" aria-hidden="true">
+  <video id="film" muted playsinline preload="auto" tabindex="-1"></video>
+  <video id="v-jeu" muted loop playsinline preload="none" tabindex="-1" poster="../img/jeu.jpg" data-src="jeu.mp4"></video>
+  <video id="v-combat" muted loop playsinline preload="none" tabindex="-1" poster="../img/combat.jpg" data-src="combat.mp4"></video>
+</div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="smoke" aria-hidden="true"></canvas>
+
+<header>
+  <a class="name" href="#ouverture">The Veil</a>
+  <label class="tongue"><span id="code" aria-hidden="true">日本語</span><select id="tongue" aria-label="言語"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="ja" lang="ja" selected>日本語</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-Hant">繁體中文</option></select></label>
+  <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M18.5 6.500q4 5.500 0 11"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span data-t="sound">音</span></button>
+  <a class="join" href="#inscription" data-t="menu">事前登録</a>
+</header>
+
+<main>
+  <section id="ouverture"><div class="in">
+    <h1 class="hid">The Veil: A Dark Odyssey</h1>
+    <div class="after" hidden>
+      <p class="soon" data-t="soon">iPhone、iPad、Androidで近日配信</p>
+      <div class="form"></div>
+    </div>
+    <a class="down" href="#jeu"><span data-t="down">ゲームを見る</span></a>
+  </div></section>
+
+  <section id="jeu"><div class="in side"><div class="col">
+    <h2 data-w="kind">手のひらのソウルライク</h2>
+    <p data-t="kind_p">The Veilは、手のひらで遊ぶソウルライクのローグライトです。世界は周回のたびに変わり、死んだら生存者を選んで、また始めます。一人でも、2〜3人の協力プレイでも遊べます。</p>
+    <a class="down" href="#combat"><span data-t="down_combat">戦いを見る</span></a>
+  </div></div></section>
+
+  <section id="combat"><div class="in side"><div class="col">
+    <h2 data-w="fight">骨身に響く戦い</h2>
+    <p data-t="fight_p">戦闘は速く、正確で、手応えがあります。親指で線を引いて斬り、かわし、受け流します。先の土地へ進むほど難しくなり、一人でも協力プレイでも気を抜けません。</p>
+    <a class="down" href="#forces"><span data-t="down_forces">特徴を見る</span></a>
+  </div></div></section>
+
+  <section id="forces"><div class="in mid">
+    <div class="three" id="three"><article><h3>強大なボス</h3><p>ボスにはそれぞれ固有の攻撃があり、動きを見切らなければ倒せません。</p></article><article><h3>自分だけのビルド</h3><p>レベルが上がるたびに、3枚のカードから1枚を選びます。その効果は、武器や術、装身具の効果に加わります。</p></article><article><h3>同じ旅は二度とない</h3><p>場所も出会いもアイテムも周回のたびに変わり、選択には結果が伴います。</p></article></div>
+    <a class="brass" href="#inscription" data-t="cta">事前登録</a>
+    <a class="down" href="#butin"><span data-t="down_butin">アイテムを見る</span></a>
+  </div></section>
+
+  <section id="butin"><div class="in mid">
+    <h2 data-w="loot">200種以上のアイテム</h2>
+    <p data-t="loot_p">武器、防具、装身具、遺物が、13の異なる土地に眠っています。</p>
+    <a class="down" href="#inscription"><span data-t="down_form">配信開始の知らせを受け取る</span></a>
+  </div></section>
+
+  <section id="inscription"><div class="in last">
+    <h2 class="plain" data-t="form_p">配信開始日にメールでお知らせします。</h2>
+    <div class="form"></div>
+    <footer>
+      <details><summary data-t="priv">データの扱い</summary><p data-t="priv_p">アドレスは、ゲームの配信開始をお知らせするためだけに使います。メール配信サービスのBrevoで保管し、販売することはありません。どのメールからも、リンクで登録を解除して削除できます。</p></details>
+      <a href="#ouverture" id="again" data-t="again">もう一度映像を見る</a>
+      <a class="page" data-t="faq" data-page="faq" href="faq/" hidden>よくある質問</a>
+      <a class="page" data-t="privacy" data-page="confidentialite" href="../confidentialite/?lang=ja" hidden>プライバシー</a>
+      <a class="page" data-t="terms" data-page="regles" href="../regles/?lang=ja" hidden>利用規約</a>
+      <a class="page" data-t="legal" data-page="mentions" href="../mentions/?lang=ja" hidden>運営者情報</a>
+      <span>© 2026 The Veil</span>
+    </footer>
+  </div></section>
+</main>
+<script type="module" src="../js/site.js"></script>
+</body>
+</html>

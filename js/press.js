@@ -118,6 +118,8 @@ export const level = (x, y, t) => LEVEL[(B4[((y & 3) << 2) | (x & 3)] << 8) | t]
 
 // A picture, fetched once, or null. A phone loses its network now and then: a few tries, further and further apart.
 const cache = new Map(), TRIES = 3;
+// La racine du site : les pages de langue (/fr/, /ja/…) partagent les mêmes fichiers.
+export const ROOT = new URL('..', import.meta.url).href;
 export function image(url) {
   if (!cache.has(url)) cache.set(url, new Promise((ok) => {
     const go = (n) => { const i = new Image(); i.decoding = 'async'; i.onload = () => (i.decode ? i.decode().then(() => ok(i), () => ok(i)) : ok(i)); i.onerror = () => { if (n < TRIES) setTimeout(go, 500 * n * n, n + 1); else { cache.delete(url); ok(null); } }; i.src = url; };

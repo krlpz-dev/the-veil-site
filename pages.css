@@ -1,0 +1,33 @@
+/* Les pages à lire (questions, presse) : mêmes lettres et mêmes couleurs que l'accueil, sans script. */
+@font-face{font-family:Veil24;src:url(fonts/veil-24.woff2);font-display:swap}
+@font-face{font-family:Veil12;src:url(fonts/veil-12.woff2);font-display:swap}
+@font-face{font-family:"Veil Text";src:url(fonts/veil-text.woff2);font-display:swap}
+@font-face{font-family:"Veil Text";src:url(fonts/veil-num.woff2);unicode-range:U+30-39;font-display:swap}
+@font-face{font-family:Veil12;src:url(fonts/veil-12-de.woff2);unicode-range:U+C4,U+D6,U+DC,U+DF,U+201A,U+201E}
+@font-face{font-family:Veil24;src:url(fonts/veil-24-de.woff2);unicode-range:U+C4,U+D6,U+DC,U+DF,U+201A,U+201E}
+@font-face{font-family:"Veil Text";src:url(fonts/veil-text-de.woff2);unicode-range:U+C4,U+D6,U+DC,U+DF,U+201A,U+201E}
+@font-face{font-family:"Titre ja";src:url(fonts/ja-page-titre.woff2);font-display:swap}@font-face{font-family:"Texte ja";src:url(fonts/ja-page-texte.woff2);font-display:swap}
+@font-face{font-family:"Titre ko";src:url(fonts/ko-page-titre.woff2);font-display:swap}@font-face{font-family:"Texte ko";src:url(fonts/ko-page-texte.woff2);font-display:swap}
+@font-face{font-family:"Titre zh";src:url(fonts/zh-page-titre.woff2);font-display:swap}@font-face{font-family:"Texte zh";src:url(fonts/zh-page-texte.woff2);font-display:swap}
+:root:lang(ja){--t:"Titre ja","Hiragino Mincho ProN";--x:"Texte ja","Hiragino Mincho ProN";line-break:strict;word-break:auto-phrase}
+:root:lang(ko){--t:"Titre ko",AppleMyungjo;--x:"Texte ko",AppleMyungjo;word-break:keep-all}
+:root:lang(zh){--t:"Titre zh","Songti TC";--x:"Texte zh","Songti TC"}
+*{box-sizing:border-box}
+html{background:#070909;-webkit-text-size-adjust:100%}
+body{margin:0;color:#cfc6ae;color-scheme:dark;font:19px/1.5 "Veil Text",var(--x,Georgia),Georgia,serif;-webkit-font-smoothing:antialiased}
+:root:is(:lang(ja),:lang(ko),:lang(zh)) body{font-size:17px;line-height:1.75}
+a{color:#d6a95c;text-underline-offset:4px}a:hover{color:#f0cd8a}
+:focus-visible{outline:2px solid #f6f4e8;outline-offset:4px}
+header{text-align:center;padding:22px 20px 0}.name{font:43px/1.2 Veil24,serif;color:#f6f4e8;text-decoration:none;display:inline-block;padding:4px 10px}
+main{width:min(680px,100% - 40px);margin:0 auto;padding:44px 0 30px}
+p{margin:0 0 18px;text-wrap:pretty}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+h1{font:43px/1.1 Veil24,var(--t,serif),serif;color:#f6f4e8;margin:0 0 20px}
+h2{font:43px/1.15 Veil24,var(--t,serif),serif;color:#f6f4e8;margin:52px 0 20px}
+h3{font:21px/1.35 Veil12,var(--t,serif),serif;color:#f6f4e8;margin:30px 0 8px}
+dl{margin:30px 0;border-top:1px solid #2b3d39}dl div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid #2b3d39}dt{color:#8fa79c}dd{margin:0}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0}figure{margin:0}.shots img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:top}figcaption{font-size:16px;line-height:1.35;padding-top:8px}figcaption a{display:inline-block;padding:8px 0}
+.go{text-align:center;margin:48px 0 10px}.brass{display:inline-flex;align-items:center;min-height:54px;padding:8px 34px 11px;font:21px/1.15 Veil12,var(--t,serif),serif;color:#120c05;background:#a9803f;border:2px solid #4a361a;text-decoration:none}.brass:hover{color:#120c05;filter:brightness(1.15)}
+footer{padding:20px 20px max(30px,env(safe-area-inset-bottom));font-size:16px;color:#b3bdaf}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}footer a,footer span{min-height:44px;display:inline-flex;align-items:center}footer a{color:inherit}[aria-current]{color:#f0cd8a;text-decoration:none}
+@media(max-width:560px){body{font-size:18px}dl div{grid-template-columns:104px 1fr;gap:12px}.shots{gap:8px}figcaption{font-size:15px}main{padding-top:30px}}
+@media(max-width:560px){.shots:has(figcaption){grid-template-columns:1fr 1fr;gap:20px 12px}}

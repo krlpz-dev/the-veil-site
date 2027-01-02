@@ -1,19 +1,45 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Veil</title>
-<meta name="claude:search" content="Website of The Veil, a dark fantasy pocket Souls-like for phones and tablets. A full screen film opens the page and ends on the logo with a pre-registration form. Then gameplay, combat, three key points, loot and a last form, one screen each, with black smoke between them. Dark teal, bone and old brass, printed in dots. Landing page, teaser site, coming soon page.">
+<title>The Veil: A Dark Odyssey | Dark fantasy Souls-like for mobile</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#070909">
-<meta name="description" content="The Veil, un Souls-like de poche. Préinscrivez-vous pour être averti de la sortie.">
+<meta name="description" content="A pocket Souls-like and dark fantasy rogue-lite for iPhone, iPad and Android, solo or in co-op for 2 or 3. Pre-register to hear about the release.">
 <link rel="icon" href="img/eye.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/veil-24.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<meta name="robots" content="noindex, nofollow">
+<!-- ouverture -->
+<link rel="canonical" href="https://theveilrpg.com/">
+<link rel="alternate" hreflang="en" href="https://theveilrpg.com/">
+<link rel="alternate" hreflang="fr" href="https://theveilrpg.com/fr/">
+<link rel="alternate" hreflang="de" href="https://theveilrpg.com/de/">
+<link rel="alternate" hreflang="ja" href="https://theveilrpg.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://theveilrpg.com/ko/">
+<link rel="alternate" hreflang="zh-Hant" href="https://theveilrpg.com/zh-hant/">
+<link rel="alternate" hreflang="x-default" href="https://theveilrpg.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Veil: A Dark Odyssey">
+<meta property="og:title" content="The Veil: A Dark Odyssey | Dark fantasy Souls-like for mobile">
+<meta property="og:description" content="A pocket Souls-like and dark fantasy rogue-lite for iPhone, iPad and Android, solo or in co-op for 2 or 3. Pre-register to hear about the release.">
+<meta property="og:url" content="https://theveilrpg.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://theveilrpg.com/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Veil: A Dark Odyssey">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://theveilrpg.com/#site","url":"https://theveilrpg.com/","name":"The Veil: A Dark Odyssey","alternateName":["The Veil","The Veil RPG","theveilrpg.com"],"inLanguage":["en","fr","de","ja","ko","zh-Hant"]},{"@type":"WebPage","@id":"https://theveilrpg.com/","url":"https://theveilrpg.com/","name":"The Veil: A Dark Odyssey | Dark fantasy Souls-like for mobile","description":"A pocket Souls-like and dark fantasy rogue-lite for iPhone, iPad and Android, solo or in co-op for 2 or 3. Pre-register to hear about the release.","inLanguage":"en","isPartOf":{"@id":"https://theveilrpg.com/#site"},"about":{"@id":"https://theveilrpg.com/#jeu"}},{"@type":"VideoGame","@id":"https://theveilrpg.com/#jeu","name":"The Veil: A Dark Odyssey","alternateName":["The Veil","The Veil RPG"],"url":"https://theveilrpg.com/","genre":["Action RPG","Souls-like","Rogue-lite","Hack and slash","Dark fantasy"],"gamePlatform":["iPhone","iPad","Android"],"operatingSystem":"iOS, iPadOS, Android","applicationCategory":"GameApplication","playMode":["SinglePlayer","CoOp"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":3},"inLanguage":["fr","en"],"image":["https://theveilrpg.com/img/partage.jpg","https://theveilrpg.com/img/jeu/the-veil-artwork.jpg","https://theveilrpg.com/img/jeu/the-veil-combat.jpg","https://theveilrpg.com/img/jeu/the-veil-biomes.jpg","https://theveilrpg.com/img/jeu/the-veil-co-op.jpg"],"description":"The Veil: A Dark Odyssey is a video game for iPhone, iPad and Android. It is a pocket Souls-like and a dark fantasy rogue-lite, played alone or in co-op with two or three players."}]}</script>
+<!-- /ouverture -->
 </head>
 <body>
-<a class="skip" href="#inscription" data-t="cta">Se préinscrire</a>
+<a class="skip" href="#inscription" data-t="cta">Pre-register</a>
 
 <div id="reels" aria-hidden="true">
   <video id="film" muted playsinline preload="auto" tabindex="-1"></video>
@@ -26,54 +52,55 @@
 
 <header>
   <a class="name" href="#ouverture">The Veil</a>
-  <label class="tongue"><span id="code" aria-hidden="true">FR</span><select id="tongue" aria-label="Langue"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-Hant">繁體中文</option></select></label>
-  <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M18.5 6.500q4 5.500 0 11"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span data-t="sound">Son</span></button>
-  <a class="join" href="#inscription" data-t="menu">Préinscription</a>
+  <label class="tongue"><span id="code" aria-hidden="true">EN</span><select id="tongue" aria-label="Language"><option value="fr" lang="fr">Français</option><option value="en" lang="en" selected>English</option><option value="de" lang="de">Deutsch</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="zh" lang="zh-Hant">繁體中文</option></select></label>
+  <button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9q2 3 0 6M18.5 6.500q4 5.500 0 11"/><path class="off" d="M16.500 9.500l5 5m0-5l-5 5"/></svg><span data-t="sound">Sound</span></button>
+  <a class="join" href="#inscription" data-t="menu">Pre-register</a>
 </header>
 
 <main>
   <section id="ouverture"><div class="in">
-    <h1 class="hid">The Veil</h1>
+    <h1 class="hid">The Veil: A Dark Odyssey</h1>
     <div class="after" hidden>
-      <p class="soon" data-t="soon"></p>
+      <p class="soon" data-t="soon">Coming to iPhone, iPad and Android</p>
       <div class="form"></div>
     </div>
-    <a class="down" href="#jeu"><span data-t="down"></span></a>
+    <a class="down" href="#jeu"><span data-t="down">Discover the game</span></a>
   </div></section>
 
   <section id="jeu"><div class="in side"><div class="col">
     <h2 data-w="kind">Pocket Souls-like</h2>
-    <p data-t="kind_p"></p>
-    <a class="down" href="#combat"><span data-t="down_combat"></span></a>
+    <p data-t="kind_p">The Veil is a pocket Souls-like and a rogue-lite. The world changes with every run, and when you die, you choose a survivor and start again. You can play it alone or in co-op, with two or three players.</p>
+    <a class="down" href="#combat"><span data-t="down_combat">Discover the combat</span></a>
   </div></div></section>
 
   <section id="combat"><div class="in side"><div class="col">
-    <h2 data-w="fight">Un combat viscéral</h2>
-    <p data-t="fight_p"></p>
-    <a class="down" href="#forces"><span data-t="down_forces"></span></a>
+    <h2 data-w="fight">Visceral combat</h2>
+    <p data-t="fight_p">The combat system is fast, precise and satisfying. You draw your blows with your thumb, you dodge and you parry. The difficulty rises from one area to the next for the greatest challenge, alone or in co-op.</p>
+    <a class="down" href="#forces"><span data-t="down_forces">See the key points</span></a>
   </div></div></section>
 
   <section id="forces"><div class="in mid">
-    <div class="three" id="three"></div>
-    <a class="brass" href="#inscription" data-t="cta">Se préinscrire</a>
-    <a class="down" href="#butin"><span data-t="down_butin"></span></a>
+    <div class="three" id="three"><article><h3>Epic bosses</h3><p>Every boss has its own attacks, and you have to learn to read them to defeat it.</p></article><article><h3>Create your build</h3><p>At each level, you choose one card out of three. Its effects add to those of your weapons, spells and jewels.</p></article><article><h3>Every run is unique</h3><p>Places, encounters and items change with every run, and your choices have consequences.</p></article></div>
+    <a class="brass" href="#inscription" data-t="cta">Pre-register</a>
+    <a class="down" href="#butin"><span data-t="down_butin">See the items</span></a>
   </div></section>
 
   <section id="butin"><div class="in mid">
-    <h2 data-w="loot">Plus de 200 objets à looter</h2>
-    <p data-t="loot_p"></p>
-    <a class="down" href="#inscription"><span data-t="down_form"></span></a>
+    <h2 data-w="loot">Over 200 items to loot</h2>
+    <p data-t="loot_p">Weapons, armour, jewels and relics to find across 13 different biomes.</p>
+    <a class="down" href="#inscription"><span data-t="down_form">Hear about the release</span></a>
   </div></section>
 
   <section id="inscription"><div class="in last">
-    <h2 class="plain" data-t="form_p"></h2>
+    <h2 class="plain" data-t="form_p">Leave your address to get an email on the day of the release.</h2>
     <div class="form"></div>
     <footer>
-      <details><summary data-t="priv"></summary><p data-t="priv_p"></p></details>
-      <a href="#ouverture" id="again" data-t="again"></a>
-      <a class="page" data-t="privacy" data-page="confidentialite" hidden></a>
-      <a class="page" data-t="terms" data-page="regles" hidden></a>
-      <a class="page" data-t="legal" data-page="mentions" hidden></a>
+      <details><summary data-t="priv">Your data</summary><p data-t="priv_p">Your address is only used to tell you when the game is out. It is kept by Brevo, the service that sends our emails, and is never sold. Every email has a link to opt out and erase it.</p></details>
+      <a href="#ouverture" id="again" data-t="again">Watch the film again</a>
+      <a class="page" data-t="faq" data-page="faq" href="faq/" hidden>Questions</a>
+      <a class="page" data-t="privacy" data-page="confidentialite" href="confidentialite/?lang=en" hidden>Privacy</a>
+      <a class="page" data-t="terms" data-page="regles" href="regles/?lang=en" hidden>Terms</a>
+      <a class="page" data-t="legal" data-page="mentions" href="mentions/?lang=en" hidden>Legal notice</a>
       <span>© 2026 The Veil</span>
     </footer>
   </div></section>

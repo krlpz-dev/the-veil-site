@@ -1,4 +1,5 @@
 // La scène derrière la page, dessinée directement en points de trame : un pixel de cette toile est un point. Films, peinture, brume et objets passent tous par la même trame 4 x 4.
+const ROOT = new URL('..', import.meta.url).href;
 const VERT = `#version 300 es
 void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}`;
 const COMMON = `#version 300 es
@@ -66,10 +67,10 @@ export class Stage {
     c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; }); c.addEventListener('webglcontextrestored', () => location.reload());
   }
   size(w, h, dpr) { this.dot = fit(this.c, w, h, dpr); this.w = this.c.width; this.h = this.c.height; this.g.viewport(0, 0, this.w, this.h); }
-  get(file) { if (!this.t.has(file)) { this.t.set(file, null); const i = new Image(); i.src = 'img/' + file; i.decode().then(() => { if (this.ok) this.t.set(file, { t: texture(this.g, i), w: i.naturalWidth, h: i.naturalHeight }); }, () => {}); } return this.t.get(file) || this.none; }
+  get(file) { if (!this.t.has(file)) { this.t.set(file, null); const i = new Image(); i.src = ROOT + 'img/' + file; i.decode().then(() => { if (this.ok) this.t.set(file, { t: texture(this.g, i), w: i.naturalWidth, h: i.naturalHeight }); }, () => {}); } return this.t.get(file) || this.none; }
   // L'image du moment d'un film ; son affiche tant qu'il n'est pas là.
   reel(v) {
-    const g = this.g; if (v.readyState < 2 || !v.videoWidth) return v._t || (v.getAttribute('poster') ? this.get(v.getAttribute('poster').replace('img/', '')) : this.none);
+    const g = this.g; if (v.readyState < 2 || !v.videoWidth) return v._t || (v.getAttribute('poster') ? this.get(v.getAttribute('poster').replace(/.*img\//, '')) : this.none);
     const t = (v._t ||= { t: texture(g), at: -1 }); if (t.at !== v.currentTime || t.of !== v.currentSrc) { g.bindTexture(g.TEXTURE_2D, t.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, v); t.at = v.currentTime; t.of = v.currentSrc; t.w = v.videoWidth; t.h = v.videoHeight; } return t;
   }
   has(s) { return s.video ? this.reel(s.video) !== this.none : s.file ? this.get(s.file) !== this.none : true; }

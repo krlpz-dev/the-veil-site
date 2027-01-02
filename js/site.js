@@ -2,7 +2,7 @@ import { TEXTS } from './texts.js';
 import { Stage } from './stage.js';
 import { Smoke } from './smoke.js';
 import { WIDE, TALL } from './pluie.js';
-import { setGrid, grid, image, tones, noise, hash, level, Sheet, print, maskInk } from './press.js';
+import { ROOT, setGrid, grid, image, tones, noise, hash, level, Sheet, print, maskInk } from './press.js';
 import { Word, letters } from './word.js';
 import { pointer } from './main.js';
 
@@ -42,10 +42,12 @@ all('.form').forEach((box, i) => {
 });
 
 // ---- la langue
+// Chaque langue a son adresse, écrite par outils/langues.mjs. L'accueil est en anglais pour les moteurs et s'ouvre dans la langue du visiteur.
+const PATHS = { en: '', fr: 'fr/', de: 'de/', ja: 'ja/', ko: 'ko/', zh: 'zh-hant/' };
 const CODES = { fr: 'FR', en: 'EN', de: 'DE', ja: '日本語', ko: '한국어', zh: '繁中' };
 function speak(l, keep) {
   tongue = l; T = TEXTS[l]; document.documentElement.lang = l === 'zh' ? 'zh-Hant' : l; if (keep) try { localStorage.setItem('veil-tongue', l); } catch {}
-  $('#code').textContent = CODES[l]; $('#tongue').value = l; $('#tongue').setAttribute('aria-label', T.tongue); $('meta[name=description]').content = T.about; for (const a of all('.page')) a.href = `${a.dataset.page}/?lang=${l}`;
+  $('#code').textContent = CODES[l]; $('#tongue').value = l; $('#tongue').setAttribute('aria-label', T.tongue); document.title = T.title; $('meta[name=description]').content = T.about; for (const a of all('.page')) a.href = a.dataset.page === 'faq' ? `${ROOT}${PATHS[l]}faq/` : `${ROOT}${a.dataset.page}/?lang=${l}`;
   for (const e of all('[data-t]')) e.textContent = T[e.dataset.t]; for (const e of all('.line input')) e.placeholder = T.mail; for (const e of all('.said')) e.textContent = '';
   const box = $('#three'); box.innerHTML = ''; T.points.forEach(([n, x], i) => { const a = make('article', '', box); a.append(marks[i].canvas); make('h3', '', a).textContent = n; make('p', '', a).textContent = x; });
   hears(); plates(); for (const s of secs) s.parts = null;
@@ -67,7 +69,7 @@ function ring(c) {
   const m = g.createImageData(w, h), px = new Uint32Array(m.data.buffer), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (Math.min(1, a[y * w + x] * 3.4) > (B[((((y / d) | 0) & 3) << 2) | (((x / d) | 0) & 3)] + 0.5) / 16) px[y * w + x] = 0xff090907;
   g.putImageData(m, 0, 0); g.drawImage(c, R, R); o.className = 'dots'; o.setAttribute('aria-hidden', 'true'); o.style.width = w * s + 'px'; o.style.height = h * s + 'px'; return o;
 }
-async function engrave() { for (const [i, n] of ['heaume', 'epees', 'sablier'].entries()) { const g = await image(`img/point-${n}.webp`); if (!g) continue; const w = Math.round((tall || H < 520 ? (H < 520 ? 60 : 88) : Math.min(170, H * 0.2)) / grid.dot), s = marks[i]; s.resize(w, w); print(s.px, tones(g, w, w, 0, 0, g.width, g.height, 0.4), null, w, w, { gain: 1.25, pal: BRASS }); s.put(); } }
+async function engrave() { for (const [i, n] of ['heaume', 'epees', 'sablier'].entries()) { const g = await image(`${ROOT}img/point-${n}.webp`); if (!g) continue; const w = Math.round((tall || H < 520 ? (H < 520 ? 60 : 88) : Math.min(170, H * 0.2)) / grid.dot), s = marks[i]; s.resize(w, w); print(s.px, tones(g, w, w, 0, 0, g.width, g.height, 0.4), null, w, w, { gain: 1.25, pal: BRASS }); s.put(); } }
 const TONES = [[52, 37, 16], [104, 76, 35], [150, 113, 54], [190, 148, 78], [226, 190, 118]].map((c) => rgb(...c));
 function plates() {                                                              // du laiton vieilli : éclairé par le haut, terni par plaques, un filet et quatre rivets
   for (const b of all('.brass')) {
@@ -82,12 +84,12 @@ function plates() {                                                             
   }
 }
 
-// Les films et le son peuvent venir d'une autre adresse (<meta name="media">, vide : ce dossier). Il faut alors crossOrigin, la scène les redessine.
-const MEDIA = $('meta[name=media]')?.content || ''; if (MEDIA) for (const v of all('video')) v.crossOrigin = 'anonymous';
+// Les films et le son peuvent venir d'une autre adresse (<meta name="media">, sinon ce site). Il faut alors crossOrigin, la scène les redessine.
+const MEDIA = $('meta[name=media]')?.content || ROOT; if (MEDIA !== ROOT) for (const v of all('video')) v.crossOrigin = 'anonymous';
 
 // ---- le film, une fois, puis le nom du jeu et le formulaire dessous
 let ended = false;
-function reel() { const k = W > H ? 'wide' : 'tall'; if (film.dataset.k === k) return; film.dataset.k = k; const t = film.currentTime; film.poster = `img/film-${k}.jpg`; film.src = `${MEDIA}film-${k}.mp4`; film.addEventListener('loadedmetadata', () => { if (ended) film.currentTime = film.duration - 0.04; else if (t) film.currentTime = t; }, { once: true }); }
+function reel() { const k = W > H ? 'wide' : 'tall'; if (film.dataset.k === k) return; film.dataset.k = k; const t = film.currentTime; film.poster = `${ROOT}img/film-${k}.jpg`; film.src = `${MEDIA}film-${k}.mp4`; film.addEventListener('loadedmetadata', () => { if (ended) film.currentTime = film.duration - 0.04; else if (t) film.currentTime = t; }, { once: true }); }
 function ends() { if (ended) return; ended = true; film.pause(); $('.after').hidden = false; $('.after').append($('#ouverture .down')); plates(); secs[0].parts = null; secs[0].ink = 0; hears(); }
 film.onended = ends;
 $('#again').onclick = () => { ended = false; $('.after').hidden = true; $('.after').after($('#ouverture .down')); film.currentTime = 0; secs[0].parts = null; };
@@ -153,7 +155,7 @@ addEventListener('touchmove', (e) => { if (!touch || e.touches.length > 1 || (wi
 addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.type === 'email') return; const on = e.target.closest?.('button,a,summary,input'), d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, Home: -99, End: 99, ' ': on ? 0 : e.shiftKey ? -1 : 1 }[e.key]; if (!d) return; e.preventDefault(); if (Math.abs(d) > 9) go(cur + d); else if (!e.repeat) step(d); });
 
 const plays = (s, on) => { const v = s.id === 'ouverture' ? film : $('#v-' + s.id); if (!v) return; if (!on) return v.pause(); if (v === film) rolls(); else { roll(v); if (!calm.matches) v.play().catch(() => {}); } };
-function enters(i, now) { cur = i; const s = secs[i]; s.since = now; s.ink = 0; s.in.classList.add('here'); plays(s, true); if (!stage.ok) { for (const v of all('video')) v.style.visibility = v === SCENES[s.id](0).video ? 'visible' : 'hidden'; const f = { butin: 'objets', inscription: 'hero' }[s.id]; $('#reels').style.background = f ? `linear-gradient(#0709098c,#070909cc),url(img/${f}.webp) center/cover` : 'none'; } }
+function enters(i, now) { cur = i; const s = secs[i]; s.since = now; s.ink = 0; s.in.classList.add('here'); plays(s, true); if (!stage.ok) { for (const v of all('video')) v.style.visibility = v === SCENES[s.id](0).video ? 'visible' : 'hidden'; const f = { butin: 'objets', inscription: 'hero' }[s.id]; $('#reels').style.background = f ? `linear-gradient(#0709098c,#070909cc),url(${ROOT}img/${f}.webp) center/cover` : 'none'; } }
 function leaves(s) { s.in.classList.remove('here'); s.in.style.clipPath = ''; s.ink = 0; plays(s, false); }
 function rolls() { if (ended) return; if (calm.matches) { const f = () => { film.currentTime = film.duration - 0.04; ends(); }; film.readyState ? f() : film.addEventListener('loadedmetadata', f, { once: true }); return; } film.play().catch((e) => { if (e.name === 'NotAllowedError') { film.currentTime = (film.duration || 32.1) - 0.04; ends(); } }); }
 // Le texte d'un écran arrive comme de l'encre, un morceau après l'autre.
@@ -187,11 +189,12 @@ function fits() {
 }
 
 // ---- départ
+const icon = $('link[rel=icon]'); icon.href = icon.href;                                // adresse entière : elle tient quand celle de la page change de langue
 document.body.classList.add('live'); const off = (c) => ({ ok: false, c });
 try { stage = new Stage($('#stage')); if (!stage.ok) throw 0; } catch (e) { if (e) console.error(e); stage = off($('#stage')); $('#stage').style.display = 'none'; $('#reels').style.zIndex = 0; $('#reels').style.filter = 'brightness(.6)'; }
 try { smoke = new Smoke($('#smoke'), LASTS); } catch (e) { console.error(e); smoke = off($('#smoke')); }
 const knows = (l) => { l = String(l || '').slice(0, 2).toLowerCase(); return TEXTS[l] && l; }; let kept; try { kept = localStorage.getItem('veil-tongue'); } catch {}
-tongue = knows(new URLSearchParams(location.search).get('lang')) || knows(kept) || (navigator.languages || [navigator.language]).map(knows).find(Boolean) || 'en'; $('#tongue').onchange = (e) => speak(e.target.value, true);
+tongue = knows(document.documentElement.dataset.tongue) || knows(new URLSearchParams(location.search).get('lang')) || knows(kept) || (navigator.languages || [navigator.language]).map(knows).find(Boolean) || 'en'; $('#tongue').onchange = (e) => { const l = e.target.value; speak(l, true); history.replaceState(null, '', ROOT + PATHS[l] + location.hash); };
 W = innerWidth; H = innerHeight; setGrid(); speak(tongue); fits(); aim = Math.max(0, secs.findIndex((s) => '#' + s.id === location.hash)); if (!aim) aim = near(); scrollTo({ top: tops[aim], behavior: 'instant' }); enters(aim, performance.now());
 let was = [innerWidth, innerHeight], id = 0; addEventListener('resize', () => { if (innerWidth === was[0] && Math.abs(innerHeight - was[1]) < 340 && matchMedia('(pointer:coarse)').matches) return; was = [innerWidth, innerHeight]; clearTimeout(id); id = setTimeout(fits, 120); });
 requestAnimationFrame(tick);
