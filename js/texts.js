@@ -1,4 +1,4 @@
-// Les mots du site, dans les deux langues. Une même clé doit exister des deux côtés.
+// Les mots du site, dans les six langues. Une même clé doit exister partout. Un mot nouveau en japonais, coréen ou chinois demande de refaire les polices (README).
 export const TEXTS = {
   fr: {
     cta: 'Se préinscrire', menu: 'Préinscription', sound: 'Son', on: 'Activer le son', off: 'Couper le son', down: 'Découvrir le jeu', down_combat: 'Découvrir le combat', down_forces: 'Voir les points forts', down_butin: 'Voir les objets', down_form: 'Être averti de la sortie',
@@ -10,6 +10,7 @@ export const TEXTS = {
     form_p: 'Laissez votre adresse pour recevoir un mail le jour de la sortie.', mail: 'Votre adresse mail', ok: 'J’accepte de recevoir un mail pour la sortie de The Veil. Je peux me retirer à tout moment.',
     bad: 'Cette adresse ne semble pas complète.', agree: 'Cochez la case pour recevoir le mail.', wait: 'Envoi…', done: 'Votre adresse est notée. Ouvrez le mail que nous venons d’envoyer pour la confirmer.', mock: 'Le formulaire fonctionne. Ceci est une maquette, votre adresse n’est pas enregistrée.', fail: 'L’envoi a échoué. Réessayez dans un instant.',
     priv: 'Vos données', priv_p: 'Votre adresse sert seulement à vous avertir de la sortie du jeu. Elle est gardée chez Brevo, le service qui envoie nos mails, et n’est jamais vendue. Chaque mail contient un lien pour vous retirer et l’effacer.', again: 'Revoir le film',
+    about: 'The Veil, un Souls-like de poche. Préinscrivez-vous pour être averti de la sortie.', terms: 'Conditions', legal: 'Mentions légales', privacy: 'Confidentialité', tongue: 'Langue',
   },
   en: {
     cta: 'Pre-register', menu: 'Pre-register', sound: 'Sound', on: 'Turn the sound on', off: 'Turn the sound off', down: 'Discover the game', down_combat: 'Discover the combat', down_forces: 'See the key points', down_butin: 'See the items', down_form: 'Hear about the release',
@@ -21,5 +22,54 @@ export const TEXTS = {
     form_p: 'Leave your address to get an email on the day of the release.', mail: 'Your email address', ok: 'I agree to receive an email about the release of The Veil. I can opt out at any time.',
     bad: 'This address does not look complete.', agree: 'Tick the box to receive the email.', wait: 'Sending…', done: 'Your address is saved. Open the email we have just sent to confirm it.', mock: 'The form works. This is a mock-up, so your address has not been saved.', fail: 'It could not be sent. Try again in a moment.',
     priv: 'Your data', priv_p: 'Your address is only used to tell you when the game is out. It is kept by Brevo, the service that sends our emails, and is never sold. Every email has a link to opt out and erase it.', again: 'Watch the film again',
+    about: 'The Veil, a pocket Souls-like. Pre-register to hear about the release.', terms: 'Terms', legal: 'Legal notice', privacy: 'Privacy', tongue: 'Language',
+  },
+  ja: {
+    cta: '事前登録', menu: '事前登録', sound: '音', on: '音を出す', off: '音を消す', down: 'ゲームを見る', down_combat: '戦いを見る', down_forces: '特徴を見る', down_butin: 'アイテムを見る', down_form: '配信開始の知らせを受け取る',
+    soon: 'iPhone、iPad、Androidで近日配信',
+    kind: '手のひらのソウルライク', kind_p: 'The Veilは、手のひらで遊ぶソウルライクのローグライトです。世界は周回のたびに変わり、死んだら生存者を選んで、また始めます。一人でも、2〜3人の協力プレイでも遊べます。',
+    fight: '骨身に響く戦い', fight_p: '戦闘は速く、正確で、手応えがあります。親指で線を引いて斬り、かわし、受け流します。先の土地へ進むほど難しくなり、一人でも協力プレイでも気を抜けません。',
+    points: [['強大なボス', 'ボスにはそれぞれ固有の攻撃があり、動きを見切らなければ倒せません。'], ['自分だけのビルド', 'レベルが上がるたびに、3枚のカードから1枚を選びます。その効果は、武器や術、装身具の効果に加わります。'], ['同じ旅は二度とない', '場所も出会いもアイテムも周回のたびに変わり、選択には結果が伴います。']],
+    loot: '200種以上のアイテム', loot_p: '武器、防具、装身具、遺物が、13の異なる土地に眠っています。',
+    form_p: '配信開始日にメールでお知らせします。', mail: 'メールアドレス', ok: 'The Veilの配信開始をメールで受け取ることに同意します。いつでも解除できます。',
+    bad: 'メールアドレスが正しくないようです。', agree: 'メールを受け取るには、チェックを入れてください。', wait: '送信中…', done: 'アドレスを登録しました。お送りしたメールを開いて、確認を済ませてください。', mock: 'フォームは動作しています。これは試作のため、アドレスは保存されません。', fail: '送信できませんでした。少し待ってから、もう一度お試しください。',
+    priv: 'データの扱い', priv_p: 'アドレスは、ゲームの配信開始をお知らせするためだけに使います。メール配信サービスのBrevoで保管し、販売することはありません。どのメールからも、リンクで登録を解除して削除できます。', again: 'もう一度映像を見る',
+    about: '手のひらで遊ぶダークファンタジーのソウルライク、The Veil。事前登録で、配信開始をお知らせします。', terms: '利用規約', legal: '運営者情報', privacy: 'プライバシー', tongue: '言語',
+  },
+  ko: {
+    cta: '사전 등록', menu: '사전 등록', sound: '소리', on: '소리 켜기', off: '소리 끄기', down: '게임 알아보기', down_combat: '전투 알아보기', down_forces: '특징 보기', down_butin: '아이템 보기', down_form: '출시 소식 받기',
+    soon: 'iPhone, iPad, Android로 출시 예정',
+    kind: '손안의 소울라이크', kind_p: 'The Veil은 손안에서 즐기는 소울라이크 로그라이트입니다. 세계는 회차마다 바뀌고, 죽으면 생존자를 골라 다시 시작합니다. 혼자서도, 2~3인 협동으로도 플레이할 수 있습니다.',
+    fight: '처절한 전투', fight_p: '전투는 빠르고 정확하며 손맛이 있습니다. 엄지로 선을 그어 베고, 피하고, 쳐냅니다. 지역을 지날수록 어려워져, 혼자서도 협동으로도 만만치 않습니다.',
+    points: [['압도적인 보스', '보스마다 고유한 공격이 있고, 그 움직임을 읽을 줄 알아야 쓰러뜨릴 수 있습니다.'], ['나만의 빌드', '레벨이 오를 때마다 카드 세 장 가운데 한 장을 고릅니다. 카드의 효과는 무기, 주문, 장신구의 효과에 더해집니다.'], ['매번 다른 여정', '장소와 만남, 아이템이 회차마다 바뀌고, 선택에는 결과가 따릅니다.']],
+    loot: '200종이 넘는 아이템', loot_p: '무기, 갑옷, 장신구, 유물을 서로 다른 13개 지역에서 찾을 수 있습니다.',
+    form_p: '메일 주소를 남기면 출시일에 메일로 알려 드립니다.', mail: '메일 주소', ok: 'The Veil 출시 안내 메일을 받는 데 동의합니다. 언제든 취소할 수 있습니다.',
+    bad: '주소가 올바르지 않은 것 같습니다.', agree: '메일을 받으려면 칸에 체크해 주세요.', wait: '보내는 중…', done: '주소가 등록되었습니다. 방금 보낸 메일을 열어 확인해 주세요.', mock: '양식이 작동합니다. 시안이므로 주소는 저장되지 않습니다.', fail: '보내지 못했습니다. 잠시 뒤 다시 시도해 주세요.',
+    priv: '내 정보', priv_p: '주소는 게임 출시를 알리는 데만 씁니다. 메일 발송 서비스인 Brevo에 보관하며, 판매하지 않습니다. 모든 메일에는 수신을 취소하고 주소를 지우는 링크가 있습니다.', again: '영상 다시 보기',
+    about: '손안에서 즐기는 다크 판타지 소울라이크, The Veil. 사전 등록하면 출시 소식을 보내 드립니다.', terms: '이용 약관', legal: '운영자 정보', privacy: '개인정보 처리방침', tongue: '언어',
+  },
+  zh: {
+    cta: '事前登錄', menu: '事前登錄', sound: '聲音', on: '開啟聲音', off: '關閉聲音', down: '認識這款遊戲', down_combat: '看看戰鬥', down_forces: '看看特色', down_butin: '看看物品', down_form: '上市時通知我',
+    soon: '即將登上 iPhone、iPad 與 Android',
+    kind: '掌上類魂', kind_p: 'The Veil 是一款掌上類魂 Roguelite。世界每局都會改變，死後選一名倖存者，重新開始。可以獨自遊玩，也可以2至3人合作。',
+    fight: '刀刀見骨的戰鬥', fight_p: '戰鬥迅速、精準，打擊感紮實。用拇指劃線出招、閃避、招架。越往前走越難，獨自或合作都是考驗。',
+    points: [['強大的頭目', '每個頭目都有自己的招式，看懂了才打得贏。'], ['打造流派', '每次升級，從三張卡牌中選一張，效果會與武器、法術和首飾疊加。'], ['每一局都不同', '地點、遭遇與物品每局都會改變，你的選擇也會帶來後果。']],
+    loot: '超過200件物品', loot_p: '武器、護甲、首飾與遺物，散落在13個不同的地區。',
+    form_p: '留下信箱，上市當天會寄信通知你。', mail: '電子郵件', ok: '我同意接收 The Veil 的上市通知信，並可隨時取消。',
+    bad: '這個信箱似乎不完整。', agree: '請勾選方框以接收通知信。', wait: '傳送中…', done: '已記下你的信箱。請打開我們剛寄出的信完成確認。', mock: '表單運作正常。這是試作版，不會儲存你的信箱。', fail: '傳送失敗，請稍後再試。',
+    priv: '你的資料', priv_p: '你的信箱只用來通知遊戲上市，由寄信服務 Brevo 保管，絕不出售。每封信都附有連結，可取消訂閱並刪除信箱。', again: '重看影片',
+    about: '掌上黑暗奇幻類魂遊戲 The Veil。事前登錄，上市時通知你。', terms: '使用條款', legal: '營運者資訊', privacy: '隱私權政策', tongue: '語言',
+  },
+  de: {
+    cta: 'Vormerken', menu: 'Vormerken', sound: 'Ton', on: 'Ton einschalten', off: 'Ton ausschalten', down: 'Das Spiel entdecken', down_combat: 'Den Kampf entdecken', down_forces: 'Die Stärken ansehen', down_butin: 'Die Items ansehen', down_form: 'Zum Start Bescheid bekommen',
+    soon: 'Bald für iPhone, iPad und Android',
+    kind: 'Pocket Souls-like', kind_p: 'The Veil ist ein Souls-like für die Hosentasche und ein Roguelite. Die Welt ändert sich mit jedem Run. Wenn du stirbst, wählst du einen Überlebenden und fängst von vorn an. Du spielst allein oder im Koop, zu zweit oder zu dritt.',
+    fight: 'Kämpfe, die man spürt', fight_p: 'Der Kampf ist schnell, präzise und befriedigend. Du zeichnest deine Hiebe mit dem Daumen, weichst aus und parierst. Von Gebiet zu Gebiet wird es schwerer, allein wie im Koop.',
+    points: [['Epische Bosse', 'Jeder Boss hat eigene Angriffe. Besiegen kannst du ihn nur, wenn du sie lesen lernst.'], ['Dein Build', 'Auf jeder Stufe wählst du eine von drei Karten. Ihre Wirkung kommt zu der deiner Waffen, Zauber und Schmuckstücke hinzu.'], ['Jeder Run ist anders', 'Orte, Begegnungen und Gegenstände wechseln mit jedem Run, und deine Entscheidungen haben Folgen.']],
+    loot: 'Über 200 Items zum Looten', loot_p: 'Waffen, Rüstungen, Schmuck und Relikte, verteilt auf 13 verschiedene Gebiete.',
+    form_p: 'Hinterlass deine Adresse, dann bekommst du zum Start eine Mail.', mail: 'Deine Mailadresse', ok: 'Ich möchte eine Mail zum Start von The Veil erhalten. Ich kann mich jederzeit abmelden.',
+    bad: 'Die Adresse scheint unvollständig zu sein.', agree: 'Setz das Häkchen, um die Mail zu erhalten.', wait: 'Wird gesendet …', done: 'Deine Adresse ist notiert. Öffne die Mail, die wir dir gerade geschickt haben, um sie zu bestätigen.', mock: 'Das Formular funktioniert. Dies ist ein Entwurf, deine Adresse wird nicht gespeichert.', fail: 'Das Senden hat nicht geklappt. Versuch es gleich noch einmal.',
+    priv: 'Deine Daten', priv_p: 'Deine Adresse dient nur dazu, dir den Start des Spiels mitzuteilen. Sie liegt bei Brevo, dem Dienst für unsere Mails, und wird nie verkauft. Jede Mail enthält einen Link, um dich abzumelden und sie zu löschen.', again: 'Film noch einmal ansehen',
+    about: 'The Veil, ein Souls-like für die Hosentasche. Jetzt vormerken und zum Start eine Mail bekommen.', terms: 'Regeln', legal: 'Impressum', privacy: 'Datenschutz', tongue: 'Sprache',
   },
 };

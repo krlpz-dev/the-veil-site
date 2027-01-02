@@ -3,7 +3,7 @@ import { Stage } from './stage.js';
 import { Smoke } from './smoke.js';
 import { WIDE, TALL } from './pluie.js';
 import { setGrid, grid, image, tones, noise, hash, level, Sheet, print, maskInk } from './press.js';
-import { Word } from './word.js';
+import { Word, letters } from './word.js';
 import { pointer } from './main.js';
 
 // Où partent les adresses : l'action du formulaire Brevo (https://….sibforms.com/serve/…), publique, jamais une clé.
@@ -14,7 +14,7 @@ const SIGNUP = /(^|\.)(claude\.ai|claudeusercontent\.com)$/.test(location.hostna
 const $ = (s, e = document) => e.querySelector(s), all = (s, e = document) => [...e.querySelectorAll(s)], clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (v) => v * v * (3 - 2 * v);
 const make = (tag, cls, to) => { const e = document.createElement(tag); if (cls) e.className = cls; to.append(e); return e; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), film = $('#film');
-let W = 0, H = 0, tall = false, T = TEXTS.fr, stage, smoke, ready = false;
+let W = 0, H = 0, tall = false, tongue = 'fr', T = TEXTS.fr, stage, smoke, ready = false;
 
 // ---- ce qu'il y a derrière chaque écran
 const SIDE = [0.35, 0, 0, 0], NONE = [0, 0, 0, 0];
@@ -36,18 +36,20 @@ all('.form').forEach((box, i) => {
     e.preventDefault(); const v = mail.value.trim(); mail.removeAttribute('aria-invalid');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { mail.setAttribute('aria-invalid', 'true'); mail.focus(); return said(T.bad, true); }
     if (!ok.checked) { ok.focus(); return said(T.agree, true); }
-    if (SIGNUP) { said(T.wait); try { const d = new FormData(); d.set('EMAIL', v); d.set('OPT_IN', '1'); d.set('email_address_check', ''); d.set('locale', document.documentElement.lang); const r = await fetch(SIGNUP + '?isAjax=1', { method: 'POST', body: d }), j = await r.json(); if (!r.ok || !j.success) throw 0; } catch { return said(T.fail, true); } }
+    if (SIGNUP) { said(T.wait); try { const d = new FormData(); d.set('EMAIL', v); d.set('OPT_IN', '1'); d.set('email_address_check', ''); d.set('locale', { fr: 'fr', de: 'de' }[tongue] || 'en'); const r = await fetch(SIGNUP + '?isAjax=1', { method: 'POST', body: d }), j = await r.json(); if (!r.ok || !j.success) throw 0; } catch { return said(T.fail, true); } }
     form.reset(); said(SIGNUP ? T.done : T.mock); const r = $('.brass', box).getBoundingClientRect(); hit = 1; at = [r.left + r.width / 2, r.top]; burst(at[0], at[1], 60, 1.2);
   };
 });
 
 // ---- la langue
+const CODES = { fr: 'FR', en: 'EN', de: 'DE', ja: '日本語', ko: '한국어', zh: '繁中' };
 function speak(l, keep) {
-  T = TEXTS[l]; document.documentElement.lang = l; if (keep) try { localStorage.setItem('veil-tongue', l); } catch {}
-  for (const b of all('.tongue button')) b.setAttribute('aria-pressed', b.id === l);
+  tongue = l; T = TEXTS[l]; document.documentElement.lang = l === 'zh' ? 'zh-Hant' : l; if (keep) try { localStorage.setItem('veil-tongue', l); } catch {}
+  $('#code').textContent = CODES[l]; $('#tongue').value = l; $('#tongue').setAttribute('aria-label', T.tongue); $('meta[name=description]').content = T.about; for (const a of all('.page')) a.href = `${a.dataset.page}/?lang=${l}`;
   for (const e of all('[data-t]')) e.textContent = T[e.dataset.t]; for (const e of all('.line input')) e.placeholder = T.mail; for (const e of all('.said')) e.textContent = '';
   const box = $('#three'); box.innerHTML = ''; T.points.forEach(([n, x], i) => { const a = make('article', '', box); a.append(marks[i].canvas); make('h3', '', a).textContent = n; make('p', '', a).textContent = x; });
-  hears(); heads(); plates(); for (const s of secs) s.parts = null;
+  hears(); plates(); for (const s of secs) s.parts = null;
+  ready = false; letters(l).then(() => { if (l !== tongue) return; ready = true; heads(); plates(); });
 }
 
 // ---- ce qui est imprimé : titres, gravures des trois points, laiton des boutons
@@ -185,9 +187,8 @@ function fits() {
 document.body.classList.add('live'); const off = (c) => ({ ok: false, c });
 try { stage = new Stage($('#stage')); if (!stage.ok) throw 0; } catch (e) { if (e) console.error(e); stage = off($('#stage')); $('#stage').style.display = 'none'; $('#reels').style.zIndex = 0; $('#reels').style.filter = 'brightness(.6)'; }
 try { smoke = new Smoke($('#smoke'), LASTS); } catch (e) { console.error(e); smoke = off($('#smoke')); }
-let tongue = /^fr/i.test(navigator.language || '') ? 'fr' : 'en'; try { tongue = localStorage.getItem('veil-tongue') || tongue; } catch {}
-if (!TEXTS[tongue]) tongue = 'fr'; $('#fr').onclick = () => speak('fr', true); $('#en').onclick = () => speak('en', true);
+const knows = (l) => { l = String(l || '').slice(0, 2).toLowerCase(); return TEXTS[l] && l; }; let kept; try { kept = localStorage.getItem('veil-tongue'); } catch {}
+tongue = knows(new URLSearchParams(location.search).get('lang')) || knows(kept) || (navigator.languages || [navigator.language]).map(knows).find(Boolean) || 'en'; $('#tongue').onchange = (e) => speak(e.target.value, true);
 W = innerWidth; H = innerHeight; setGrid(); speak(tongue); fits(); aim = Math.max(0, secs.findIndex((s) => '#' + s.id === location.hash)); if (!aim) aim = near(); scrollTo({ top: tops[aim], behavior: 'instant' }); enters(aim, performance.now());
-Promise.all([document.fonts.load('43px Veil24'), document.fonts.load('21px Veil12')]).then(() => { ready = true; heads(); plates(); });
 let was = [innerWidth, innerHeight], id = 0; addEventListener('resize', () => { if (innerWidth === was[0] && Math.abs(innerHeight - was[1]) < 340 && matchMedia('(pointer:coarse)').matches) return; was = [innerWidth, innerHeight]; clearTimeout(id); id = setTimeout(fits, 120); });
 requestAnimationFrame(tick);
