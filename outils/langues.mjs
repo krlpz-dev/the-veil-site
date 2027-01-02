@@ -46,7 +46,7 @@ const shell = (l, page, langs, title, about, body, more) => { const up = '../'.r
 <link rel="stylesheet" href="${up}pages.css">
 ${robots}${head(l, page, langs, title, about, more)}</head>
 <body>
-<header><a class="name" href="${up}${PATHS[l]}">The Veil</a></header>
+<header><a class="back" href="${up}${PATHS[l]}">${esc(ASK[l].back)}</a><a class="name" href="${up}${PATHS[l]}">The Veil</a></header>
 <main>
 ${body(up, T)}
 </main>

@@ -1,0 +1,1 @@
+import"./tongue-lOfIgdpe.js";var e=/[#&?]j=([a-z0-9]{6,20})\b/.exec(location.hash||location.search)?.[1];if(e&&/Android/i.test(navigator.userAgent))for(let t of document.querySelectorAll(`[data-open]`))t.hidden=!1,t.href=`intent://theveilrpg.com/join/?j=${e}#Intent;scheme=https;package=com.prismatic.theveil;end`;

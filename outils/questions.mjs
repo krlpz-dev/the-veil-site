@@ -22,7 +22,7 @@ export const ASK = {
       ['En quelles langues est le jeu ?', 'En français, anglais, allemand, japonais, coréen et chinois traditionnel.'],
       ['Quand sort The Veil ?', 'La date n’est pas encore annoncée. En vous préinscrivant sur ce site, vous recevrez un mail le jour de la sortie.'],
       ['Y a-t-il un lien avec d’autres œuvres appelées The Veil ?', `Non. Un jeu de rôle sur table, d’autres jeux, des films et des livres portent aussi ce nom. ${NAME} n’a pas de lien avec eux.`],
-    ], back: 'Retour au film', press: 'Presse', langs: 'Langues',
+    ], back: 'Retour', press: 'Presse', langs: 'Langues',
   },
   en: {
     title: `${NAME}: questions about the game`, about: 'Story, combat, co-op, price, languages and platforms of The Veil: A Dark Odyssey, a pocket Souls-like and dark fantasy rogue-lite for iPhone, iPad and Android.',
@@ -43,7 +43,7 @@ export const ASK = {
       ['Which languages is the game in?', 'English, French, German, Japanese, Korean and Traditional Chinese.'],
       ['When does The Veil come out?', 'The date has not been announced yet. If you pre-register on this site, you will get an email on the day of the release.'],
       ['Is it linked to other works called The Veil?', `No. A tabletop role-playing game, other video games, films and books also have this name. ${NAME} has no link with them.`],
-    ], back: 'Back to the film', press: 'Press', langs: 'Languages',
+    ], back: 'Back', press: 'Press', langs: 'Languages',
   },
   de: {
     title: `${NAME}: Fragen zum Spiel`, about: 'Geschichte, Kampf, Koop, Preis, Sprachen und Plattformen von The Veil: A Dark Odyssey, Souls-like und Dark-Fantasy-Roguelite für iPhone, iPad und Android.',
@@ -64,7 +64,7 @@ export const ASK = {
       ['In welchen Sprachen gibt es das Spiel?', 'Auf Deutsch, Englisch, Französisch, Japanisch, Koreanisch und traditionellem Chinesisch.'],
       ['Wann erscheint The Veil?', 'Der Termin steht noch nicht fest. Wenn du dich auf dieser Seite vormerkst, bekommst du zum Start eine Mail.'],
       ['Gehört es zu anderen Werken namens The Veil?', `Nein. Ein Pen-&-Paper-Rollenspiel, andere Spiele, Filme und Bücher heißen auch so. ${NAME} hat damit nichts zu tun.`],
-    ], back: 'Zurück zum Film', press: 'Presse', langs: 'Sprachen',
+    ], back: 'Zurück', press: 'Presse', langs: 'Sprachen',
   },
   ja: {
     title: `${NAME} | よくある質問`, about: 'The Veil: A Dark Odysseyの物語、戦闘、協力プレイ、価格、対応言語と対応機種。iPhone、iPad、Androidで遊ぶダークファンタジーのソウルライク・ローグライトです。',
@@ -85,7 +85,7 @@ export const ASK = {
       ['何語に対応していますか？', '日本語、英語、フランス語、ドイツ語、韓国語、繁体字中国語です。'],
       ['いつ配信されますか？', '配信日はまだ決まっていません。このサイトで事前登録をすると、配信開始日にメールでお知らせします。'],
       ['同じ名前のほかの作品と関係がありますか？', `ありません。The Veilという名前のテーブルトークRPG、ゲーム、映画、本がありますが、${NAME}とは関係がありません。`],
-    ], back: '映像に戻る', press: 'プレス', langs: '言語',
+    ], back: '戻る', press: 'プレス', langs: '言語',
   },
   ko: {
     title: `${NAME} | 자주 묻는 질문`, about: 'The Veil: A Dark Odyssey의 이야기, 전투, 협동, 가격, 언어와 지원 기기. iPhone, iPad, Android에서 즐기는 다크 판타지 소울라이크 로그라이트입니다.',
@@ -106,7 +106,7 @@ export const ASK = {
       ['어떤 언어를 지원하나요?', '한국어, 영어, 프랑스어, 독일어, 일본어, 중국어 번체입니다.'],
       ['언제 출시되나요?', '출시일은 아직 정해지지 않았습니다. 이 사이트에서 사전 등록하면 출시일에 메일로 알려 드립니다.'],
       ['같은 이름의 다른 작품과 관련이 있나요?', `아니요. The Veil이라는 이름의 테이블 RPG, 게임, 영화, 책이 있지만 ${NAME}와는 관련이 없습니다.`],
-    ], back: '영상으로 돌아가기', press: '보도 자료', langs: '언어',
+    ], back: '돌아가기', press: '보도 자료', langs: '언어',
   },
   zh: {
     title: `${NAME} | 常見問題`, about: 'The Veil: A Dark Odyssey 的故事、戰鬥、合作、價格、語言與支援裝置。在 iPhone、iPad 與 Android 遊玩的黑暗奇幻類魂 Roguelite。',
@@ -127,7 +127,7 @@ export const ASK = {
       ['遊戲支援哪些語言？', '繁體中文、英文、法文、德文、日文和韓文。'],
       ['什麼時候上市？', '日期尚未公布。在本站事前登錄，上市當天會寄信通知你。'],
       ['和其他名為 The Veil 的作品有關嗎？', `沒有。有桌上角色扮演遊戲、其他電玩、電影與書籍也叫這個名字，都與 ${NAME} 無關。`],
-    ], back: '回到影片', press: '媒體', langs: '語言',
+    ], back: '返回', press: '媒體', langs: '語言',
   },
 };
 // La page de presse : des faits et des images à reprendre. Les légendes servent aussi de texte de remplacement.

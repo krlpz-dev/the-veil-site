@@ -18,7 +18,7 @@ body{margin:0;color:#cfc6ae;color-scheme:dark;font:19px/1.5 "Veil Text",var(--x,
 :root:is(:lang(ja),:lang(ko),:lang(zh)) body{font-size:17px;line-height:1.75}
 a{color:#d6a95c;text-underline-offset:4px}a:hover{color:#f0cd8a}
 :focus-visible{outline:2px solid #f6f4e8;outline-offset:4px}
-header{text-align:center;padding:22px 20px 0}.name{font:43px/1.2 Veil24,serif;color:#f6f4e8;text-decoration:none;display:inline-block;padding:4px 10px}
+header{text-align:center;padding:14px 0 0}.name{font:43px/1.2 Veil24,serif;color:#f6f4e8;text-decoration:none;display:inline-block;padding:4px 10px}
 main{width:min(680px,100% - 40px);margin:0 auto;padding:44px 0 30px}
 p{margin:0 0 18px;text-wrap:pretty}
 h1,h2,h3{font-weight:400;text-wrap:balance}
@@ -31,3 +31,4 @@ dl{margin:30px 0;border-top:1px solid #2b3d39}dl div{display:grid;grid-template-
 footer{padding:20px 20px max(30px,env(safe-area-inset-bottom));font-size:16px;color:#b3bdaf}footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}footer a,footer span{min-height:44px;display:inline-flex;align-items:center}footer a{color:inherit}[aria-current]{color:#f0cd8a;text-decoration:none}
 @media(max-width:560px){body{font-size:18px}dl div{grid-template-columns:104px 1fr;gap:12px}.shots{gap:8px}figcaption{font-size:15px}main{padding-top:30px}}
 @media(max-width:560px){.shots:has(figcaption){grid-template-columns:1fr 1fr;gap:20px 12px}}
+.back{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;margin:0 max(20px,50% - 340px);padding-right:12px;text-decoration:none}.back::before{content:"";width:9px;height:9px;border:solid;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:3px}
